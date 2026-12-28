@@ -1,0 +1,104 @@
+version: v0.4
+project:
+  name: "Translation-invariant locally normal Gibbs states from cited inputs and two conditional theorems for the three-dimensional quartic field"
+  description: >-
+    At positive coupling and zero field Theorem 3.1 gives the classification
+    of translation-invariant locally normal Gibbs states at every real mass, with coinciding
+    endpoints at and above critical mass, from named outside results.
+    The Lean proofs of Theorem 1.1 on all locally normal Gibbs states below
+    critical mass and Theorem 25.1 for Interior laws on finite balls at all masses also
+    assume the unproved cylinder construction.
+  authors: [Dave Goel]
+  license: "All rights reserved"
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.PR, math-ph]
+  msc2020: [60K35, 81T08, 82B26]
+sources:
+- title: "Below Critical Mass, the 3D Quartic Quantum Field Allows Only Two Locally Normal Pure Phases"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25677890
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25677890
+  relationship: formalizes
+  note: "Theorem 3.1 given named outside results, and Theorems 1.1 and 25.1 given outside results and the unproved cylinder construction. The finite-ball laws satisfy Interior."
+- title: "The Boundary Trace Determines the Interior Law of the 3D Quartic Quantum Field at Every Mass"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25645977
+  location: https://doi.org/10.5281/zenodo.25645977
+  type: paper
+  relationship: uses
+  note: "Specification, lattice comparisons, mass identification, phase diagram and order inputs."
+- title: "Double currents and the relaxation trichotomy for dynamical Φ⁴₃"
+  authors: ["G. Zhao"]
+  id: 10.5281/zenodo.25449305
+  location: https://doi.org/10.5281/zenodo.25449305
+  type: paper
+  relationship: uses
+  note: "The periodic second-moment lower bound below the critical bare mass in (3.1), the periodic and infinite-volume counterterm comparison in (6.1), and the separated-marks moment bound in Lemma 6 under the hypotheses of Proposition 5. The finite-graph prediction estimate (A.4) is also assumed."
+- title: "A new correlation inequality for Ising models with external fields"
+  authors: ["J. Ding", "J. Song", "R. Sun"]
+  id: "arXiv:2107.09243v3"
+  location: https://arxiv.org/abs/2107.09243v3
+  type: paper
+  relationship: uses
+  note: "Signed-field covariance comparison from Corollary 1.3 and Remark 1.5."
+- title: "Ergodicity of the infinite-volume Φ⁴₃ dynamics up to the critical temperature"
+  authors: ["Jacopo Peroni", "Hendrik Weber"]
+  id: "arXiv:2612.37339v2"
+  location: https://arxiv.org/abs/2612.37339v2
+  type: paper
+  relationship: uses
+  note: "High-mass isometry invariance, convergence and approximation of extended fields."
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    models: []
+    tool_setup: "Written with the help of AI."
+fidelity:
+  divergences: >-
+    Theorems 1.1 and 25.1 use Goel, Peroni and Weber, Zhao's prediction
+    inequality, the covariance comparison of Ding, Song and Sun and
+    Gaussian hypercontractivity. Theorem 1.1 also uses the subcritical
+    periodic inputs of Theorem 3.1. Both main proofs assume the unproved
+    CylinderData.Built. This includes the resolvent, chart, scale, transport,
+    collar and operator data in Sections 10–23 and the path representation
+    used in Section 24. Lean proves the thermal bound on rings given the
+    outside inputs and derives the paired bounds from the combined data.
+    For Theorem 25.1, Interior includes ChartTrace. Under Goel, interior_iff_local proves
+    equivalence with local normality and the equations at the local trace.
+    Theorems use smear coordinates, eventwise conditional laws and a
+    realization of the field law for motion regularity. The identification
+    of the Sobolev Borel spaces with smear coordinates is implicit.
+    Theorem 3.1 uses Goel and, below critical mass, the lattice cut and
+    fixed-distance estimates of Goel and periodic inputs from Goel and Zhao.
+    Earlier portions retain their terms as detailed in NOTICE.
+alignment:
+  namespace: Ordered
+  statements:
+  - source: "Theorem 1.1 given the outside inputs and the cylinder construction"
+    lean: Ordered.classification_of_cylinder
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.1 given the outside inputs"
+    lean: Ordered.invariant_states
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 25.1 for Interior laws given the outside inputs and the cylinder construction"
+    lean: Ordered.finite_ball_of_cylinder
+    module: RegistryChallenge
+    status: proved

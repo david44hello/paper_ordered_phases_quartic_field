@@ -1,0 +1,22 @@
+Earlier Lean material by Dave Goel, Copyright (C) Dave Goel 2026–now,
+retains its Apache License 2.0 terms. The license is reproduced in
+third_party/Apache-2.0.txt.
+
+This includes the original material in lean/QuarticField, adapted for
+this library with changes to imports and the trace and conditional-law
+formulations. The changes to the boundary definitions are marked in
+lean/QuarticField/Boundary.lean.
+
+It also includes the earlier portions adapted in these files under
+lean/Ordered/Proofs, as identified in their source comments.
+
+MeanReferenceLimit.lean
+MeanReferenceShells.lean
+SurfaceChart.lean
+SurfaceGeometry.lean
+SurfaceKernel.lean
+SurfaceMesh.lean
+Truncation.lean
+Variation.lean
+
+All rights reserved for the new material and documentation.
