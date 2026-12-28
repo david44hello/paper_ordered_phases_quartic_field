@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.BulkKernel
 public import Ordered.Proofs.WeakSlabs
-public import Ordered.Proofs.SurfaceCost
 
 /-! Finite-volume comparison with a graph which is cubic in the window.
 Coefficients outside the window can vary. The error only involves the

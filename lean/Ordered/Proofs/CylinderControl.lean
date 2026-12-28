@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.CylinderRow
-public import Ordered.Proofs.CylinderSource
 
 /-! The actual chord kernel compared with the resolvent. Time
 stationarity transports a pole to zero. The spatial isometries

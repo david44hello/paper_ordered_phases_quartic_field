@@ -45,7 +45,6 @@ public import Mathlib.Tactic.NormNum.Prime
 public import Mathlib.Tactic.NormNum.RealSqrt
 public import Mathlib.Topology.Sheaves.Init
 
-
 @[expose] public section
 noncomputable section
 namespace Ordered.Smoothing

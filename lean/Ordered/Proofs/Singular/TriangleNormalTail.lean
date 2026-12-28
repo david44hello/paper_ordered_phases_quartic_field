@@ -8,11 +8,40 @@ public import Mathlib.FieldTheory.IsRealClosed.Real
 
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 
+
 @[expose] public section
 
 noncomputable section
 
 namespace Ordered.Singular
+
+/-!
+# Section 19 Continuum Triangle-Row Kernel Comparison: `L^{4/3} → L^2` Schur, Geodesic Normal Coordinates, 6D Dyadic Shells, and Exponential Tails
+
+This module formalizes the continuum triangle-row comparison of Section 19 (the paper):
+1. **Continuum `L^{4/3} → L^2` Schur Pairing & Three-Edge Replacement (`|t_F - t_U| ≤ 6 c_0 c_2 c_{8/3}^4 R^{-2}`)**:
+   * Full measure-theoretic `schur_L43_to_L2_pairing_continuum` on any `[SFinite μ]` measure space
+     `(α, μ)` via Tonelli/Fubini and three continuum Cauchy–Schwarz steps, automatically proving
+     `L^1(μ × μ)` integrability.
+   * Full continuum `triangle_edge_replacement_continuum` (applying simultaneously to the uncutoff
+     triangle and to any symmetric edge cutoff by domination) and product-cylinder opposite-edge
+     shift invariance `cylinder_triangle_opposite_edge_shift` on `ℝ × S`.
+2. **Geodesic Polar & Exponential-Map Chord Taylor Bounds on `ℝ × S_R^2`**:
+   * Elementary derivative proofs of `u - u^3/6 ≤ sin u ≤ u`, `|sinc u - sinc v| ≤ (max |u| |v| / 3) |u - v|`,
+     `u ≤ sinh u ≤ u + u^3/3` (`0 ≤ u ≤ 1/2`), and global chord lower bound `sin u ≥ (2/5) u` on `[0, π/2]`.
+   * Explicit normal-coordinate sphere exponential map `sphereExpMap R : R3 → R3` (`‖sphereExpMap R z‖ = R`),
+     cylinder chord distance `cylNormalDist R z w`, relative error `|cylNormalDist R z w - ‖z - w‖| ≤ (3/2)(m/R)^2 ‖z - w‖`
+     for all three triangle edges (`z`, `w`, `z - w`), and Jacobian error `|normalProductJacobian R z w - 1| ≤ (1/3)(m/R)^2`,
+     discharging all Taylor assumptions of `Ordered.Curvature.normal_coords_triangle_pointwise_error`!
+3. **6D Singular Integrability Across Dyadic Shells & Exponential Tails**:
+   * Disjoint-singularities bound `∫_{unitShell6D} (‖z‖^2 ‖w‖^2 ‖z - w‖^2)^{-1} ≤ 1024 π^2`.
+   * Exact 6D `r^6 * r^{-6} = 1` scale invariance across all shells `shell6D r` (`r > 0`).
+   * Global 6D integrability on `ℝ³ × ℝ³` of `m^2 (1 + m) e^{-m/2} / (‖z‖^2 ‖w‖^2 ‖z - w‖^2)` and
+     uniform-in-cutoff `O(R^{-2})` normal-region triangle comparison on `{m ≤ c_0 R}`.
+   * Unconditional 6D exponential tail bound on `{max ‖z‖ ‖w‖ > L}` for the Euclidean `G` triangle
+     and continuum `L^{4/3} → L^2` exponential tail bound on `{max(d_g) > c_0 R}` for the cylinder
+     `U` triangle.
+-/
 
 open MeasureTheory Set Metric
 open scoped ENNReal Pointwise
@@ -24,6 +53,11 @@ instance instIsAddHaarMeasureVolumeR3Prod :
 
 /-! ## 1. Continuum `L^{4/3} → L^2` Schur Pairing and Three-Edge Replacement -/
 
+/-- **Continuum `L^{4/3} → L^2` Schur Pairing Bound (the paper §19)**:
+on any `[SFinite μ]` measure space `(α, μ)`, if `u, v : α → ℝ` and `A : α → α → ℝ` are nonnegative
+and measurable, `∫ u^2 ≤ U2`, `∫ v^{4/3} ≤ V43`, and all `L^{4/3}` rows and columns of `A` are
+integrable and bounded by `M43`, then `(x, y) ↦ u x * A x y * v y` is `Integrable` on `μ.prod μ`
+and `(∫ p, u p.1 * A p.1 p.2 * v p.2 ∂(μ.prod μ))^2 ≤ U2 * (M43 * V43) * √(M43 * V43)`. -/
 theorem schur_L43_to_L2_pairing_continuum
     {α : Type*} [MeasurableSpace α] (μ : Measure α) [SFinite μ]
     (u v : α → ℝ) (A : α → α → ℝ)
@@ -211,6 +245,12 @@ theorem schur_L43_to_L2_pairing_continuum
         mul_le_mul hu2_le hTA2_le (integral_nonneg fun x => sq_nonneg _) hU2_nn
     _ = U2 * (M43 * V43) * Real.sqrt (M43 * V43) := by ring
 
+/-- **Continuum Three-Edge Replacement Bound (the paper §19)**:
+on any `[SFinite μ]` measure space `(α, μ)` (including `ℝ × S_R^2`, with or without any symmetric
+edge cutoff multiplied into `F` and `U`), replacing each squared `F` edge by the corresponding
+squared `U` edge using `‖F - U‖_∞ ≤ c_0 R^{-2}`, `L^2` row bounds `≤ c_2^2`, `L^{8/3}` row bounds
+`≤ c_{8/3}^{8/3}`, and opposite-edge homogeneity yields `L^1(μ × μ)` integrability of the triangle
+difference and `∫∫ |F^2 F^2 F^2 - U^2 U^2 U^2| ≤ 6 c_0 c_2 c_{8/3}^4 R^{-2}`. -/
 theorem triangle_edge_replacement_continuum
     {α : Type*} [MeasurableSpace α] (μ : Measure α) [SFinite μ]
     (F U : α → α → ℝ)
@@ -245,10 +285,10 @@ theorem triangle_edge_replacement_continuum
         (F i p.1) ^ 2 * (F p.1 p.2) ^ 2 * (F p.2 i) ^ 2 -
           (U i p.1) ^ 2 * (U p.1 p.2) ^ 2 * (U p.2 i) ^ 2)
       (μ.prod μ) ∧
-    |∫ p : α × α,
-        ((F i p.1) ^ 2 * (F p.1 p.2) ^ 2 * (F p.2 i) ^ 2 -
-          (U i p.1) ^ 2 * (U p.1 p.2) ^ 2 * (U p.2 i) ^ 2)
-        ∂(μ.prod μ)| ≤
+    (∫ p : α × α,
+        |(F i p.1) ^ 2 * (F p.1 p.2) ^ 2 * (F p.2 i) ^ 2 -
+          (U i p.1) ^ 2 * (U p.1 p.2) ^ 2 * (U p.2 i) ^ 2|
+        ∂(μ.prod μ)) ≤
       6 * c0 * c2 * c83 ^ 4 * R⁻¹ ^ 2 := by
   have single_edge : ∀ (x : α) (K1 K2 : α → α → ℝ),
       (∀ a b, 0 ≤ K1 a b) → (∀ a b, 0 ≤ K2 a b) →
@@ -527,9 +567,7 @@ theorem triangle_edge_replacement_continuum
     exact hdiff_pt p
   refine ⟨hdiff_int, ?_⟩
   calc
-    |∫ p, diff p ∂(μ.prod μ)|
-        ≤ ∫ p, |diff p| ∂(μ.prod μ) := abs_integral_le_integral_abs
-    _ ≤ ∫ p, (e1 p + e2 p + e3 p) ∂(μ.prod μ) :=
+    (∫ p, |diff p| ∂(μ.prod μ)) ≤ ∫ p, (e1 p + e2 p + e3 p) ∂(μ.prod μ) :=
         integral_mono hdiff_int.abs hsum_int hdiff_pt
     _ = (∫ p, e1 p ∂(μ.prod μ)) + (∫ p, e2 p ∂(μ.prod μ)) + (∫ p, e3 p ∂(μ.prod μ)) := by
         rw [integral_add he12_int he3_int, integral_add he1_int hi'_int]
@@ -593,6 +631,8 @@ theorem sin_cos_cubic_taylor_nonneg {u : ℝ} (hu : 0 ≤ u) :
     exact hasDerivAt_of_eq ((Real.hasDerivAt_sin x).sub hp) (fun _ => rfl) rfl
   exact ⟨by linarith, by linarith [h1 u hu], by linarith [h2 u hu]⟩
 
+/-- Global linear chord lower bound `sin u ≥ (2 / 5) u` for all `0 ≤ u ≤ π / 2`
+(the paper: "`D` dominates a constant times product geodesic distance"). -/
 theorem sin_ge_two_fifths_mul {u : ℝ} (hu0 : 0 ≤ u) (hu_pi : u ≤ Real.pi / 2) :
     (2 / 5 : ℝ) * u ≤ Real.sin u := by
   by_cases hu1 : u ≤ 1
@@ -677,6 +717,8 @@ theorem sinh_cubic_taylor_Icc {u : ℝ} (hu0 : 0 ≤ u) (hu_hi : u ≤ 1 / 2) :
     exact hasDerivAt_of_eq (hp.sub (Real.hasDerivAt_sinh x)) (fun _ => rfl) rfl
   exact ⟨by linarith [hsinh_ge u hu0], by linarith⟩
 
+/-- Tangential geodesic polar length factor `sinc u = sin u / u` (`sinc 0 = 1`) on `S_R^2`
+(the paper). -/
 def sinc (u : ℝ) : ℝ :=
   if u = 0 then 1 else Real.sin u / u
 
@@ -846,9 +888,14 @@ theorem normalSphereRadius_le_norm (z : R3) : normalSphereRadius z ≤ ‖z‖ :
   simp only [Real.norm_eq_abs, sq_abs]
   linarith [sq_nonneg (z 0)]
 
+/-- Geodesic normal-coordinate volume Jacobian `J(z, w) = sinc(s(z) / R) * sinc(s(w) / R)` on
+`(ℝ × S_R^2)^2` (the paper). -/
 def normalProductJacobian (R : ℝ) (z w : R3) : ℝ :=
   sinc (normalSphereRadius z / R) * sinc (normalSphereRadius w / R)
 
+/-- **Geodesic Polar Volume Jacobian Error Bound (the paper §19)**:
+for `R > 0` and `z, w ∈ ℝ³`, `|normalProductJacobian R z w| ≤ 1` (when `max ‖z‖ ‖w‖ ≤ R`) and
+`|normalProductJacobian R z w - 1| ≤ (1 / 3) * (max ‖z‖ ‖w‖ / R)^2`! -/
 theorem normalProductJacobian_rel_error {R : ℝ} (hR : 0 < R) (z w : R3)
     (hm : max ‖z‖ ‖w‖ ≤ R) :
     |normalProductJacobian R z w| ≤ 1 ∧
@@ -942,6 +989,9 @@ theorem norm_sphereExpMap {R : ℝ} (hR : 0 < R) (z : R3) :
   have hsqrt := congrArg Real.sqrt hsq
   rwa [Real.sqrt_sq (norm_nonneg _), Real.sqrt_sq (le_of_lt hR)] at hsqrt
 
+/-- Cylinder chord distance `D_R(z, w)` pulled back to normal product coordinates `z, w ∈ ℝ³`
+(`z 0` = cylinder time `τ`, `(z 1, z 2)` = geodesic normal sphere tangent coordinates on `S_R^2`,
+the paper §11 and §19). -/
 def cylNormalDist (R : ℝ) (z w : R3) : ℝ :=
   Real.sqrt
     (4 * R ^ 2 * (Real.sinh ((z 0 - w 0) / (2 * R))) ^ 2 +
@@ -1275,6 +1325,11 @@ private theorem chord_dist_error_of_sq_error
         have : (0 : ℝ) ≤ (m / R) ^ 2 * e := by positivity
         nlinarith
 
+/-- **Cylinder Chord vs. Normal Product Distance Relative Error Bound (the paper)**:
+for ALL `z, w ∈ ℝ³` in the normal region `max ‖z‖ ‖w‖ ≤ R / 2` (`R > 0`),
+`|cylNormalDist R z w - ‖z - w‖| ≤ (3 / 2) * (max ‖z‖ ‖w‖ / R)^2 * ‖z - w‖`.
+Applying this to `(z, 0)`, `(w, 0)`, and `(z, w)` discharges all three edge-length Taylor bounds of
+`Ordered.Curvature.normal_coords_triangle_pointwise_error` simultaneously! -/
 theorem cylinder_normal_chord_rel_error {R : ℝ} (hR : 0 < R) (z w : R3)
     (hm : max ‖z‖ ‖w‖ ≤ R / 2) :
     |cylNormalDist R z w - ‖z - w‖| ≤ (3 / 2) * (max ‖z‖ ‖w‖ / R) ^ 2 * ‖z - w‖ := by
@@ -1368,6 +1423,10 @@ theorem cylinder_normal_chord_rel_error {R : ℝ} (hR : 0 < R) (z w : R3)
     linarith
   nlinarith
 
+/-- **Pointwise Normal-Coordinate Cylinder Triangle Bound (the paper §19)**:
+combines `cylinder_normal_chord_rel_error` (`cd = 3/2`), `normalProductJacobian_rel_error`
+(`cJ = 1/3`), and `Ordered.Curvature.normal_coords_triangle_pointwise_error` without any
+Taylor hypothesis. -/
 theorem normal_coords_cylinder_triangle_pointwise_bound_R3
     {R : ℝ} (hR : 0 < R) {z w : R3}
     (hz : 0 < ‖z‖) (hw : 0 < ‖w‖) (hzw : 0 < ‖z - w‖)
@@ -1465,6 +1524,9 @@ theorem triSingKernel_measurable : Measurable triSingKernel := by
     (((continuous_fst.sub continuous_snd).norm).measurable).pow_const 2
   exact measurable_const.div ((h1.mul h2).mul h3)
 
+/-- **6D Unit-Shell Disjoint-Singularities Integrability and Bound (the paper)**:
+`triSingKernel` is `IntegrableOn` `unitShell6D` (`1/2 < max ‖z‖ ‖w‖ ≤ 1`) on `ℝ³ × ℝ³` with
+`∫_{unitShell6D} 1 / (‖z‖^2 ‖w‖^2 ‖z - w‖^2) dz dw ≤ 1024 π^2`. -/
 theorem integrableOn_and_setIntegral_triSingKernel_unitShell6D :
     IntegrableOn triSingKernel unitShell6D (volume : Measure (R3 × R3)) ∧
       (∫ p in unitShell6D, triSingKernel p) ≤ 1024 * Real.pi ^ 2 := by
@@ -1773,6 +1835,8 @@ theorem integrableOn_and_setIntegral_triSingKernel_shell6D {r : ℝ} (hr : 0 < r
   have hr6_ne : (r ^ 6)⁻¹ ≠ 0 := inv_ne_zero (pow_ne_zero 6 hr0)
   exact (mul_right_inj' hr6_ne).mp hhaar.symm
 
+/-- Normal-coordinate 6D triangle error kernel
+`m^2 (1 + m) e^{-m/2} / (‖z‖^2 ‖w‖^2 ‖z - w‖^2)` (`m = max ‖z‖ ‖w‖`, the paper). -/
 def normalErrorKernel (p : R3 × R3) : ℝ :=
   ((max ‖p.1‖ ‖p.2‖) ^ 2 * (1 + max ‖p.1‖ ‖p.2‖) * Real.exp (-(max ‖p.1‖ ‖p.2‖) / 2)) *
     triSingKernel p
@@ -1782,6 +1846,10 @@ theorem normalErrorKernel_nonneg (p : R3 × R3) : 0 ≤ normalErrorKernel p := b
   have hm_nn : 0 ≤ max ‖p.1‖ ‖p.2‖ := le_trans (norm_nonneg _) (le_max_left _ _)
   exact mul_nonneg (by positivity) (triSingKernel_nonneg p)
 
+/-- **Global 6D Integrability of `m^2 (1 + m) e^{-m/2} / (‖z‖^2 ‖w‖^2 ‖z - w‖^2)` on `ℝ³ × ℝ³`
+(the paper)**:
+summing rescaled dyadic shells `S_{2^{-n}}` (`n ∈ ℕ`, covering `0 < m ≤ 1`) and `S_{2^{n+1}}`
+(`n ∈ ℕ`, covering `m > 1`) proves global `L^1(ℝ³ × ℝ³)` integrability with explicit bound! -/
 theorem integrable_and_integral_normalErrorKernel_R3_prod :
     Integrable normalErrorKernel (volume : Measure (R3 × R3)) ∧
       (∫ p : R3 × R3, normalErrorKernel p) ≤ 1024 * Real.pi ^ 2 * (8 / 3 + 12288) := by
@@ -2262,6 +2330,10 @@ private theorem normal_error_reassoc (A R B C : ℝ) :
   rw [div_eq_mul_inv A, inv_pow]
   ring
 
+/-- **Uniform-in-Cutoff 6D Normal-Region Triangle Integral Comparison (the paper)**:
+for ANY `R > 0`, `0 < c_0 ≤ 1 / 2`, and ANY measurable cutoff set `Ω ⊆ ℝ³ × ℝ³` (independent of `η`),
+integrating `normal_coords_cylinder_triangle_pointwise_bound_R3` over `Ω ∩ {max ‖z‖ ‖w‖ ≤ c_0 R}`
+yields an explicit `O(R^{-2})` error! -/
 theorem normal_region_triangle_integral_comparison_R3
     {R c0 : ℝ} (hR : 0 < R) (_hc0_pos : 0 < c0) (hc0_le : c0 ≤ 1 / 2)
     (Ω : Set (R3 × R3)) (hΩ_meas : MeasurableSet Ω) :
@@ -2334,6 +2406,12 @@ theorem normal_region_triangle_integral_comparison_R3
         mul_right_comm (2326 / (16 * Real.pi ^ 2) ^ 3) (R⁻¹ ^ 2)
           (1024 * Real.pi ^ 2 * (8 / 3 + 12288))
 
+/-- **6D Integrability Away from the Full Diagonal & Exponential Tail Bound for the Euclidean `G`
+Triangle on `{max ‖z‖ ‖w‖ > L}` (the paper)**:
+for EVERY `L > 0` (both `L = η` for any positive cutoff and `L = c_0 R` for the normal-chart tail),
+`euclideanTriangleIntegrand` is `IntegrableOn` `{max ‖z‖ ‖w‖ > L}` (with no cutoff needed on
+individual codimension-3 edges!) and for any set `Ω ⊆ ℝ³ × ℝ³`,
+`∫_{Ω ∩ {m > L}} G(‖z‖)^2 G(‖w‖)^2 G(‖z - w‖)^2 ≤ (1024 π^2 / (16 π^2)^3) (e^{-4 L} / (1 - e^{-4 L})) ≤ (128 π^2 / ((16 π^2)^3 L^2))`. -/
 theorem integrableOn_and_euclidean_triangle_exponential_tail_R3
     {L : ℝ} (hL : 0 < L) :
     IntegrableOn euclideanTriangleIntegrand {p : R3 × R3 | L < max ‖p.1‖ ‖p.2‖}
@@ -2600,6 +2678,11 @@ theorem integrableOn_and_euclidean_triangle_exponential_tail_R3
             mul_le_mul_of_nonneg_left hquot_le (by positivity)
       _ = (128 * Real.pi ^ 2 / (16 * Real.pi ^ 2) ^ 3) / L ^ 2 := by ring
 
+/-- **Cylinder `U` Triangle Exponential Tail Bound Outside the Normal Region (the paper)**:
+on any `[SFinite μ]` measure space `(α, μ)` (e.g. `ℝ × S_R^2`), when `D(i, j) ≥ L` or `D(l, i) ≥ L`
+(`L > 0`, e.g. `L = (2/5) c_0 R` via `sin_ge_two_fifths_mul`), the long edge absorbs `e^{-3 L / 2} / (4π L)`,
+leaving one unsquared half-decay kernel `U_{1/2}` and two squared half-decay kernels `U_{1/2}^2`,
+bounded by `schur_L43_to_L2_pairing_continuum`! -/
 theorem cylinder_U_triangle_exponential_tail_continuum
     {α : Type*} [MeasurableSpace α] (μ : Measure α) [SFinite μ]
     (D χ : α → α → ℝ)

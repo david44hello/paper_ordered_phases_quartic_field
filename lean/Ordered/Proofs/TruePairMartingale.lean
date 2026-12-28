@@ -1,9 +1,8 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
-public import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondJensen
 public import Ordered.Proofs.TruePairSup
 public import Ordered.Proofs.TruePairFrozen
-public import Ordered.Proofs.TruePairSignal
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondJensen
 
 /-! Apply the scalar maximal inequality at each vertex and each difference
 of two vertices. Finite sums recover the heat norm. -/

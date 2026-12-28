@@ -2,9 +2,6 @@
 module
 public import Ordered.Proofs.PhysicalSpinLebowitz
 public import Ordered.Proofs.TruePairMean
-public import Ordered.Proofs.TruePairConcavity
-public import Ordered.Proofs.TruePairFKG
-public import Ordered.Proofs.TruePairTilt
 
 /-! Monotonicity in the bare mass, and continuity on upper orthants.
 The comparison permits the same nonnegative field on both sides. -/

@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.ScaleMatching
-public import Ordered.Proofs.Scale
 
 /-! The normalized trial law of a finite vector of smears at a fixed
 smoothing scale. The two discretizations can share a Gaussian realization

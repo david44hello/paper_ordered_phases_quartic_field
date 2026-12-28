@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.BulkMaximum
-public import Ordered.Proofs.BulkHeat
 
 /-! Section 17. A sufficient graph input requiring only free heat blocks,
 the mass-one resolvent identity, cell volumes comparable from below to h³,

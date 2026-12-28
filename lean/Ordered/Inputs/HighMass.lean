@@ -1,6 +1,5 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
-public import QuarticField.Threshold
 public import Ordered.Proofs.Covariance
 
 /-! Fixed and growing tori in Section 2. Only zero field and sufficiently

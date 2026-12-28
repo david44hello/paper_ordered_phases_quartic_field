@@ -1,8 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.LongitudeBoundCross
-public import Ordered.Proofs.LongitudeBoundRows
-public import Ordered.Proofs.LongitudeImages
 
 @[expose] public section
 noncomputable section

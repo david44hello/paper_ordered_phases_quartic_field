@@ -1,9 +1,9 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
-public import Mathlib.Probability.Kernel.CondDistrib
 public import Ordered.Proofs.Average
 public import Ordered.Proofs.ReferenceTilt
 public import Ordered.Proofs.TransportTilt
+public import Mathlib.Probability.Kernel.CondDistrib
 
 /-! Section 2. Disintegrate the joint field and energy law once at the base
 mass. The field is recovered from countably many tests, event by event.

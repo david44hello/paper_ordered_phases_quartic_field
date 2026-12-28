@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.RingModesIndependence
-public import Ordered.Proofs.RingModesSites
 
 /-!
 # Closing the finite inputs of the two-period comparison

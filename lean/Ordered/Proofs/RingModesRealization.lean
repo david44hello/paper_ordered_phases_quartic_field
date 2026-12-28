@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.RingModesGaussian
-public import Ordered.Proofs.ThermalLoop
 
 /-!
 # Realization of the finite loop normalization

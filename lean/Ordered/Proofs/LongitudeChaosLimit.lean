@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.LongitudeChaos
-public import Ordered.Proofs.LongitudeTail
 
 /-! Section 9. The integral of the cutoff potential and its almost
 sure limit belong to a common closed polynomial subspace. -/

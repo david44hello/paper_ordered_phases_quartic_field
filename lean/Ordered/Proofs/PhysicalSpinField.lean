@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.PhysicalSpinIdentities
 public import Ordered.Proofs.ThermalField
-public import Ordered.Proofs.TruePairFKG
 
 /-! The Section 8 input on one finite graph. All targets in the
 mass interval use the same reference, positive-field interpolation

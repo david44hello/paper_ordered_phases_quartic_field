@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.ThermalTrace
 public import Ordered.Proofs.ThermalBoundary
-public import Ordered.Proofs.ThermalTraceLaw
 
 /-! Site reflection across the two boundary slices themselves.
 The two paths have opposite orientations. Reversing the second one

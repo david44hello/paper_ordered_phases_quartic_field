@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.TruePairMean
-public import Ordered.Proofs.BulkIBP
 
 /-! A comparison principle for finite Gibbs moments as functions of
 the bare quadratic coefficients. The forward coordinate speed is 8 lᵢ.

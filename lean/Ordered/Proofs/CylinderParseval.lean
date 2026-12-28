@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.CylinderHarmonics
-public import Ordered.Proofs.CylinderFlux
 
 /-! From the spherical Fourier identity at each fixed time to the
 row square integral. All summability and integrability on the cylinder

@@ -1,8 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.ThermalMass
-public import Ordered.Proofs.FinitePartsPressure
-public import Ordered.Proofs.ThermalField
 
 /-! Section 11, the diagonal comparison (M) on general finite graphs.
 Only the central mass and variance at unit mass enter the tolerances.

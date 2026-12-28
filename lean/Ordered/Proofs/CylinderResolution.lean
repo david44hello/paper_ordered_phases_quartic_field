@@ -3,13 +3,12 @@ module
 public import Ordered.Proofs.CylinderParseval
 public import Ordered.Proofs.CylinderModesSum
 public import Ordered.Proofs.CylinderRowsPhysical
-public import Ordered.Proofs.CylinderRow
-public import Ordered.Proofs.CylinderSource
+public import Ordered.Proofs.CylinderCapWeak
+public import Ordered.Proofs.CylinderCharacterResolve
 
-/-! Section 10 and the increment in Section 19. The input gives the
-ordinary line resolvent in each Fourier channel and the orthonormal
-spherical resolution. The row integrals, continuity and increment
-estimate follow from these data. -/
+/-! Sections 10 and 19. Inversion on regular test functions and the
+orthonormal spherical harmonics determine both the line resolvent in
+each Fourier channel and the point-source coefficient. -/
 @[expose] public section
 noncomputable section
 open Real Filter MeasureTheory Finset
@@ -30,15 +29,23 @@ structure Resolution (R : ℝ) where
   positive : ∀ a b, 0 ≤ C a b
   H : Harmonics R
   complete : H.Complete
-  lp : ∀ (j : ℕ) (i : Fin (2*j+1)), MemLp (fun y => H.Y j y i) 2 (sphereMeasure R)
-  modes : ∀ p, ∀ᵐ t ∂volume,
-    MemLp (fun y => C p (t,y)) 2 (sphereMeasure R) ∧
-    ∀ j i, H.coord (fun y => C p (t,y)) j i = H.wave p j t i
+  continuous : ∀ j i, Continuous (fun x => H.Y j x i)
+  integrable : ∀ p, Integrable (C p) (cylMeasure R)
+  separated : ∀ p, Spectrum.Separated H (C p) p
   away : ∀ p y, p ≠ y → ContinuousAt (C p) y
-  exterior : ∀ (x : Sphere3 R) (p : Cyl R), p ≠ (0,x) → Nonempty (Exterior x p (C p))
+  inverse : ∀ p, Cap.Inverse p (C p)
 
 namespace Resolution
 variable (K : Resolution R)
+
+theorem lp (j : ℕ) (i : Fin (2*j+1)) :
+    MemLp (fun y => K.H.Y j y i) 2 (sphereMeasure R) :=
+  Spectrum.harmonic_lp j i (K.continuous j i)
+
+theorem modes (p : Cyl R) : ∀ᵐ t ∂volume,
+    MemLp (fun y => K.C p (t,y)) 2 (sphereMeasure R) ∧
+    ∀ j i, K.H.coord (fun y => K.C p (t,y)) j i = K.H.wave p j t i :=
+  Spectrum.coefficients (K.away p) (K.integrable p) K.continuous (K.separated p)
 
 theorem meas (p : Cyl R) : Measurable (K.C p) := by
   have h : Measurable (fun q : Cyl R => (p,q)) := measurable_const.prodMk measurable_id

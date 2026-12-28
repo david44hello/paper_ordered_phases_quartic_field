@@ -16,7 +16,7 @@ variable {R lam mu b H M x : ℝ} {B : Budget} {L : Lattices lam mu}
 
 /-- The bound does not require uniform convergence of the time mesh
 as the constant varies, nor the existence of either scalar limit. -/
-theorem finite_compare (J : Kernel R B)
+theorem finite_compare (T₀ : ScaleEvolution.Calculus) (J : Kernel R B)
     (hm : ∀ t ∈ Icc (1:ℝ) 5, |L.flat.bulk t| ≤ M)
     (ha : ∀ i, a i ∈ Icc (1:ℝ) 5) (hx : x ∈ Icc (1:ℝ) 5) (hax : Tendsto a atTop (𝓝 x))
     (Z : Grids B R lam hb a) (hlo : 16*R ≤ H) (hhi : H ≤ 32*R)
@@ -30,7 +30,7 @@ theorem finite_compare (J : Kernel R B)
   have hr := zero_lt_one.trans_le hR
   have hs : 2 ≤ H := by linarith
   have hcmp := reverse_flat L.flat hs (eighth_nonneg Y.M Y.D) (P.W hr hb ha)
-    (fun i => (Y.C i).change U (ha i)) P.step (P.uniform hs hr hb ha)
+    (fun i => (Y.C i).change U (ha i)) P.step (P.uniform T₀ hs hr hb ha)
     ((P.sampling hr hb hlo ha hx hax).riemann _) (buffers Y.moment Y.separation)
   have hl := (contrast_cont R (continuous_bulk L.flat R) x hx).tendsto.comp
     (tendsto_nhdsWithin_iff.mpr ⟨hax, Eventually.of_forall ha⟩)
@@ -49,7 +49,7 @@ theorem finite_compare (J : Kernel R B)
       exact mul_le_mul_of_nonneg_left (by nlinarith) (by unfold curvatureCost; positivity)
   intro δ hδ
   have hd : 0 < δ/3 := by positivity
-  filter_upwards [hcmp _ hd, (Y.transport hx).eventually (gt_mem_nhds (lt_add_of_pos_right _ hd)),
+  filter_upwards [hcmp _ hd, (Y.transport T₀ hx).eventually (gt_mem_nhds (lt_add_of_pos_right _ hd)),
     hl.eventually (lt_mem_nhds (sub_lt_self _ hd))] with i hi ht hu
   change contrast R (bulk L.flat R) x - δ/3 < contrast R (bulk L.flat R) (a i) at hu
   change (Z.sample mu i).frozen - (Z.sample mu i).physical -

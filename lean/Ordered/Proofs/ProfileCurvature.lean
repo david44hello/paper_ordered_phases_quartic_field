@@ -2,8 +2,6 @@
 module
 public import Ordered.Proofs.Curvature
 public import Ordered.Proofs.Collars
-public import Ordered.Proofs.CollarsChart
-public import Ordered.Proofs.CollarsDilation
 
 /-!
 # Changing reference on the two physical charts

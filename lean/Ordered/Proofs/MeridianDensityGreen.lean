@@ -1,8 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.MeridianDensityPropagation
-public import Ordered.Proofs.MeridianDensityFourier
-public import Ordered.Proofs.PressureReflection
 
 /-! Section 22. The scalar periodic Green kernel of meridional reflection. -/
 @[expose] public section

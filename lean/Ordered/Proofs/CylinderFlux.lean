@@ -3,7 +3,6 @@ module
 public import Ordered.Proofs.FiniteParts
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
-public import Ordered.Proofs.FinitePartsCylinder
 
 /-! The point source in Section 10. The area element on D = ε is
 written in the Euclidean polar coordinate of (q,ρ). The coefficient

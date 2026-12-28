@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.PhysicalSpinThird
-public import Ordered.Proofs.PhysicalSpinPublished
 
 /-! Instantiation using only the signed-source DSS comparison.
 The equation of motion, the third moment and the observation are

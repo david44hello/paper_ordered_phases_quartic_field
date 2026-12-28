@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
-public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Ordered.Proofs.Ordering
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 
 @[expose] public section
 noncomputable section

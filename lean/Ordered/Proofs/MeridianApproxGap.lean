@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.MeridianApproxMultiplier
-public import Ordered.Proofs.MeridianDensity
 
 /-! Section 22. Factoring twisted propagation through the shorter positive free gap. -/
 @[expose] public section

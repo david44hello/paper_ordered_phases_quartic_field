@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.MeridianDensityRings
 public import Mathlib.Topology.UniformSpace.Uniformizable
-public import Ordered.Proofs.MeridianDensityFourier
 
 /-! Section 22. The Hilbert tensor powers in Fourier and ring coordinates. -/
 @[expose] public section

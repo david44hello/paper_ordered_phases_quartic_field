@@ -1,8 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.RingModesRealization
-public import Ordered.Proofs.LongitudeBoundTime
-public import Ordered.Proofs.RingModesData
 
 /-!
 # The normalized parameter measure for the two periods

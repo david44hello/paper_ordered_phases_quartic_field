@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.MeridianDensityCutoff
-public import Ordered.Proofs.MeridianDensityReflection
 
 /-! Section 22. Time inversion of the symmetric Fourier sums. -/
 @[expose] public section

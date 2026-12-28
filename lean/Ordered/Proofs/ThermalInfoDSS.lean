@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.ThermalInfoEmbedding
 public import Ordered.Proofs.ThermalInfoCore
-public import Ordered.Proofs.ThermalInfoMixed
 
 /-! Use the general finite-spin DSS input on the pinned graph.
 The short-period law and the conditional strip measures are constructed,

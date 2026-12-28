@@ -4,7 +4,6 @@ public import QuarticField.Model
 public import Ordered.Proofs.SurfaceMesh
 public import Ordered.Proofs.SurfaceRatio
 public import Ordered.Proofs.Results
-public import Ordered.Inputs.Comparison
 
 /-! The same two estimates of [G] also imply the existing eventwise
 lattice input for the finite-ball comparison in Section 25. -/

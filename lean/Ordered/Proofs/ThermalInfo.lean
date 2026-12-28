@@ -1,8 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.ThermalInfoConventions
-public import Ordered.Proofs.ThermalInfoCore
-public import Ordered.Proofs.ThermalInfoDSS
 
 /-! Sections 7–8. Mutual information of the actual antipodal law.
 

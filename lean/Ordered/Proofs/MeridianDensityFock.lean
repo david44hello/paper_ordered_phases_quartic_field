@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.MeridianDensityTensor
-public import Ordered.Proofs.PressureReflection
 
 /-! Section 22. Finite Wick polynomials in the Hilbert direct sum. -/
 @[expose] public section

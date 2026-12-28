@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.Surface
 public import Ordered.Proofs.Slabs
-public import Ordered.Proofs.SurfaceChart
 
 /-! Section 17, two separating layers in the physical Euclidean metric.
 We observe the open annulus, resample all of it and read the spins just

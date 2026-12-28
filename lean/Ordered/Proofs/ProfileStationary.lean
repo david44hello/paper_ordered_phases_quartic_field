@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.ProfileDiagonal
 public import Ordered.Proofs.ProfileCharts
-public import Ordered.Proofs.ProfileCurvature
 
 /-!
 # Fixed-ring row quadrature and the chart mass

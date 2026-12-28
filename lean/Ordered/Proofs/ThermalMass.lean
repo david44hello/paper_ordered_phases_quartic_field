@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.ThermalField
 public import Ordered.Proofs.ThermalAction
-public import Ordered.Proofs.Thermal.MassInterpolation
 
 /-! The interacting diagonal for varying site quartics. Changing the
 mass does not require time stationarity. The comparison uses a single

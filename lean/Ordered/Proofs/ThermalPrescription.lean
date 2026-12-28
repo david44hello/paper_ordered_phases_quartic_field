@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.ThermalWindings
-public import Ordered.Proofs.ThermalVarying
 
 /-! Section 11, passage from the two line prescriptions to the periodic
 high-mass reference. The image estimate applies before any mesh limit. -/

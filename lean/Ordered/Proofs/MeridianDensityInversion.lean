@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.MeridianDensityMeasurable
-public import Ordered.Proofs.MeridianDensityIdentify
 
 /-! Section 22. Holomorphic time inversion without measurable eigenvectors. -/
 @[expose] public section

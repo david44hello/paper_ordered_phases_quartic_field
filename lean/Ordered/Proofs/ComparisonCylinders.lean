@@ -1,12 +1,11 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
+public import Ordered.Model
 public import Mathlib.MeasureTheory.Constructions.ProjectiveFamilyContent
 public import Mathlib.MeasureTheory.Measure.MeasuredSets
 public import Mathlib.MeasureTheory.Measure.RegularityCompacts
 public import Mathlib.Topology.UniformSpace.Uniformizable
 public import Std.Tactic.BVDecide.Normalize.Prop
-public import Ordered.Model
-public import QuarticField.Fields
 
 /-! Section 25. Continuous cylinder tests on the actual space of test smears.
 The finite coordinate set can change with the approximation index. -/

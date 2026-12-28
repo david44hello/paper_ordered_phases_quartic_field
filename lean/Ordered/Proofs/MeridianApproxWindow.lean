@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.MeridianApproxSmears
-public import Ordered.Proofs.MeridianApproxStep
 
 /-! Section 22. Local holomorphic factorization around unbounded insertions. -/
 @[expose] public section

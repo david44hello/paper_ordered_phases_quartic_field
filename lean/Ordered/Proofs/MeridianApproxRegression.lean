@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.MeridianApproxMotion
 public import Mathlib.Analysis.Calculus.Deriv.Star
-public import Ordered.Proofs.MeridianApproxContinuation
 
 /-! Section 22. Wick continuation from ordinary rotations of the free process. -/
 @[expose] public section

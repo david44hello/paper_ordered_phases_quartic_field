@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.ThermalInfoMixed
-public import Ordered.Proofs.ThermalInfoComparison
 
 /-! From the strip covariance to the rectangle bound and
 the exact finite-volume information inequality. -/

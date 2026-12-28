@@ -3,6 +3,7 @@ module
 public import Ordered.Proofs.Latitude
 public import Ordered.Proofs.RingModesObservations
 public import Ordered.Proofs.ProfileRingPeriod
+public import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
 
 /-! The first-copy physical smear on a fixed ring model. The latitude
 measure enters inside the smear. Time, longitude and the ring probability

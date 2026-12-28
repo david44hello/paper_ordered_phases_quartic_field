@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.ThermalMirror
-public import Ordered.Proofs.TimeWalkStrip
 
 /-! Cauchy–Schwarz under reflection in the two boundary planes. -/
 @[expose] public section

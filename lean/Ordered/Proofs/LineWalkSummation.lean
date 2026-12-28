@@ -4,7 +4,6 @@ public import Ordered.Proofs.LineWalkLimit
 public import Mathlib.Analysis.Calculus.FDeriv.Extend
 public import Mathlib.Analysis.Normed.Group.Tannery
 public import Mathlib.Analysis.PSeries
-public import Ordered.Proofs.TimeWalkEnergy
 
 @[expose] public section
 noncomputable section

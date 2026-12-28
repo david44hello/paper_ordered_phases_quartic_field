@@ -3,7 +3,6 @@ module
 public import Ordered.Proofs.PhysicalSpinJoint
 public import Ordered.Proofs.PhysicalSpinMoments
 public import Ordered.Proofs.PhysicalSpinField
-public import Ordered.Proofs.ThermalObservation
 
 /-! Posterior expectation identities. Conditioning restores the original
 mass exactly. The only covariance estimate used in constructing the

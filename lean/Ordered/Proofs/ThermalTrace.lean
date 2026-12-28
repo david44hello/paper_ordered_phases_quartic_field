@@ -3,8 +3,6 @@ module
 public import Ordered.Proofs.ThermalTraceInformation
 public import Ordered.Proofs.ThermalTraceStrips
 public import Mathlib.Probability.Kernel.CondDistrib
-public import Ordered.Proofs.ThermalDiscrete
-public import Ordered.Proofs.ThermalTraceBounds
 
 /-! Sections 4 and 8. The two trace inputs for Thermal.Discrete.
 

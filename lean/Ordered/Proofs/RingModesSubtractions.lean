@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.RingModesLine
 public import Ordered.Proofs.ThermalSpatial
-public import Ordered.Proofs.LongitudeModes
 
 /-!
 # The slice normalization of the two line counterterms

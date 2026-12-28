@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.Bulk
-public import Ordered.Proofs.BulkGriffiths
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 
 /-! Zero-field comparison to a lower quadratic coefficient and a
 nonnegative external field. The two-copy sign expansion proves both

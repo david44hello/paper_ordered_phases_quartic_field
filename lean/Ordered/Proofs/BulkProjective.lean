@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
-public import Mathlib.MeasureTheory.Constructions.KolmogorovExtension
 public import Ordered.Proofs.BulkReference
+public import Mathlib.MeasureTheory.Constructions.KolmogorovExtension
 
 /-! Finite lists determine the annular law. Construct it even if the
 matching theorem gives only separate limits, with no candidate state.

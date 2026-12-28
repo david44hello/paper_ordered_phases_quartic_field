@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.MeridianDensityHolomorphic
-public import Ordered.Proofs.MeridianDensitySummation
 
 /-!
 # Section 22. Propagated meridional tests and the reflection inputs

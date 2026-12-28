@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.CylinderStrong
-public import Ordered.Proofs.CylinderControl
 
 /-! The cylinder admits an exchange isometry for each pair of
 vertices. Time reversal follows from the symmetry of the resolvent

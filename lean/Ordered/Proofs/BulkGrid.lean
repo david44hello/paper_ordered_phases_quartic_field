@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.BulkDiagonal
-public import Ordered.Proofs.SurfaceChart
 
 /-! Passage from the ordinary cubic conductance rows to the abstract
 conditional chart. The remaining vertices and their degrees are arbitrary.

@@ -2,9 +2,6 @@
 module
 public import Ordered.Proofs.CylinderSource
 public import Ordered.Proofs.Singular
-public import Ordered.Proofs.CylinderFlux
-public import Ordered.Proofs.FinitePartsBounds
-public import Ordered.Proofs.Singular.ShellIntegrals
 
 /-! Sections 10 and 19. Apply radial volume comparison to each row
 of the cylinder chord kernel and its half-decay version. -/

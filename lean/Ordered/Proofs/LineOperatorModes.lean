@@ -4,7 +4,6 @@ public import Ordered.Proofs.LineOperatorFrequency
 public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence
 public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
-public import Ordered.Proofs.LineOperatorProduct
 
 /-! Section 22. Orthogonal diagonalization of the standardized
 endpoint pair from joint Gaussianity and its covariance. -/

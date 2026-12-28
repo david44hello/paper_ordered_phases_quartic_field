@@ -2,8 +2,6 @@
 module
 public import Ordered.Proofs.ProfileDiagonal
 public import Ordered.Proofs.RingModesPressureBound
-public import Ordered.Proofs.ProfileRing
-public import Ordered.Proofs.RingModesVaryingGas
 
 /-! The physical grid of Section 23. Relabel the compact Gaussian field
 on the product of time, ring and longitude. The compact covariance is

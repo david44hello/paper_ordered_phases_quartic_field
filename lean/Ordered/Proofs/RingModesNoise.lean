@@ -1,8 +1,8 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
-public import Mathlib.Probability.HasLawExists
 public import Ordered.Proofs.RingModesAssembly
 public import Ordered.Proofs.RingModesOscillator
+public import Mathlib.Probability.HasLawExists
 
 /-!
 # Independent copies of one scalar noise and the two circle laws

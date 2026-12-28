@@ -4,8 +4,6 @@ public import Ordered.Proofs.ThermalWeightedLine
 public import Ordered.Proofs.LongitudeWeightedBound
 public import Ordered.Proofs.LongitudeChangeLoop
 public import Ordered.Proofs.ThermalCanonical
-public import Ordered.Proofs.LongitudeProfile
-public import Ordered.Proofs.RingModesSampling
 
 /-! Section 11. Both choices of the cubic prescription use one
 time-dependent quartic and one bounded residual. In the frozen case

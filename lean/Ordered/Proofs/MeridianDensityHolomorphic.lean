@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.MeridianDensitySummation
-public import Ordered.Proofs.MeridianDensityFree
 
 /-! Section 22. Operator-valued analytic continuation of the free twists. -/
 @[expose] public section

@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.RingModesVarying
-public import Ordered.Proofs.LongitudeWeightedBound
 
 /-! A single upper and lower budget works for the sampled interactions
 and both continuous prescriptions. -/

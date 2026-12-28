@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.TimeWalk
 public import Ordered.Proofs.Thermal.StripFlux
-public import Ordered.Proofs.TimeWalkDistance
 
 @[expose] public section
 noncomputable section

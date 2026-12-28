@@ -1,8 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
-public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import Ordered.Inputs.Published
-public import QuarticField.Extremal
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
 /-! Local observations and the two conclusions. A finite-ball law is written in smear
 coordinates. Coordinates outside the ball may be padded arbitrarily. Only restrictions

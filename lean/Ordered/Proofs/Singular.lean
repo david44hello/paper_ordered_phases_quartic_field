@@ -8,14 +8,60 @@ public import Ordered.Proofs.Singular.MismatchedCutoffs
 
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 
+
 @[expose] public section
 
 noncomputable section
 
 namespace Ordered.Singular
 
+/-!
+# Section 19 Continuum 3D/6D Singular Integrals, Mismatched Shell Cutoffs, and Discharge of `CylinderCurvatureKernelBounds`
+
+This top-level module (`Ordered.Proofs.Singular`) imports `Ordered.Proofs.Curvature` and combines
+the four continuum singular-integral submodules:
+* `Ordered.Proofs.Singular.ShellIntegrals` — 3D Euclidean volumes, unit-sphere `volume.toSphere`
+  surface area (`4π`) & antipodal invariance, polar integration on balls/bands/exteriors, exact
+  `‖z - x₀‖^{-2}` and `√‖z‖ / ‖z‖^3` local singular integrals, bathtub `(vol E)^{1/3}` uniform
+  integrability, separated-centers two-inverse-squares bounds, and 3D `yukawaG` moments (`L^2`,
+  `L^s` for `2 ≤ s < 3`, and `∫_{ℝ³} ‖z‖^2 G(‖z‖)^4 = 1 / (256 π^3)`).
+* `Ordered.Proofs.Singular.FourthRowContinuum` — continuum `L^2` Cauchy–Schwarz, `L^2 ∩ L^∞ → L^s`
+  row interpolation on infinite-volume spaces, 1D `L^2(ℝ)` Green-kernel norm & time-shift increment,
+  combined spherical-harmonic + time spectral `L^2` row-difference bound for `(19.1)`, uniform-in-`η`
+  continuum fourth-row `U^4 - F^4 - 4 B_R(1) F^3` and `(q, ρ)` `O(R^{-2})` integral bounds, and
+  polynomial expansion + `volume.toSphere` antipodal cancellation `O_R(η)` of the scaled-chart
+  exclusion radius `s_η(ω)`.
+* `Ordered.Proofs.Singular.TriangleNormalTail` — continuum `L^{4/3} → L^2` Schur pairing and
+  three-edge replacement (`|t_F - t_U| ≤ 6 c_0 c_2 c_{8/3}^4 R^{-2}`) on arbitrary `[SFinite μ]`
+  measure spaces, unconditional derivative proofs of geodesic polar & exponential-map chord Taylor
+  bounds `|cylNormalDist R z w - ‖z - w‖| ≤ (3/2)(m/R)^2 ‖z - w‖` and `|J - 1| ≤ (1/3)(m/R)^2` for
+  all three triangle edges, 6D unit-shell disjoint-singularities bound (`≤ 1024 π^2`), exact `r^6 r^{-6} = 1`
+  scale invariance across all shells `shell6D r`, global 6D integrability of
+  `m^2 (1 + m) e^{-m/2} / (‖z‖^2 ‖w‖^2 ‖z - w‖^2)`, and 6D Euclidean + continuum cylinder `U`
+  exponential tail bounds outside `{m ≤ c_0 R}`.
+* `Ordered.Proofs.Singular.MismatchedCutoffs` — exact scaled-chart chord identity
+  `‖scaledChartMap R z - scaledChartMap R w‖ = exp((z₀ + w₀)/(2 R)) cylNormalDist R z w`, smooth
+  chart/cylinder relative `O_R(m)` threshold bounds, unit-shell three-band linear bounds
+  `≤ C (b - a)`, single-shell `O_R(r)` (uniform in `η`) and `O_R(η)` (fixed-shell) bounds, and full
+  `η ↓ 0` convergence of the mismatched-cutoff discrepancy across all dyadic shells plus far region.
+
+Here we prove:
+1. **Product-cylinder opposite-edge shift invariance** (`cylinder_triangle_opposite_edge_shift`),
+   shifting fixed time on `ℝ` and averaging over a homogeneous finite sphere measure `σ` (the paper).
+2. **End-to-end normal-chart `U`-triangle vs. 6D Euclidean `G`-triangle comparison with mismatched
+   cutoffs** (`u_vs_euclidean_triangle_mismatched_cutoffs_bound_R3`), instantiated unconditionally
+   to both cylinder chord cutoffs (`cylNormalDist R > η`) and physical scaled-chart cutoffs
+   (`‖scaledChartMap R z - scaledChartMap R w‖ > η`).
+3. **Continuum discharge of `Ordered.Curvature.CylinderCurvatureKernelBounds`**
+   (`Section11CylinderKernelData.toCylinderCurvatureKernelBounds`) from minimal upstream §11 Lemma
+   `fp:main` PDE inputs, yielding **Lemma 19.1 (`|S(K, M; k, b)| ≤ c R^{-2}` and `O(R)` two-chart
+   curvature cost)** end-to-end!
+-/
+
 open MeasureTheory Set Metric
 open scoped ENNReal Pointwise symmDiff
+
+/-! ## 1. Continuum Product-Cylinder Opposite-Edge Shift Invariance (the paper) -/
 
 /-- Exact measure-preserving shear-reflection `(t₁, t₂) ↦ (t₂ - t₁, -t₁)` on `ℝ × ℝ`. -/
 theorem measurePreserving_timeTriangleShift :
@@ -43,6 +89,13 @@ theorem measurePreserving_timeTriangleShift :
   rw [lintegral_neg_eq_self (fun v : ℝ => ∫⁻ u : ℝ, (E.indicator (1 : ℝ × ℝ → ℝ≥0∞)) (u, v)),
     ← lintegral_prod_symm _ (measurable_one.indicator hE).aemeasurable]
 
+/-- **Product-Cylinder Opposite-Edge Triangle Shift Identity (the paper)**:
+on `ℝ × S` equipped with `μ = (volume : Measure ℝ).prod σ` where `[IsFiniteMeasure σ]` and
+`0 < σ.real univ`, if `K1, K2, K3 : (ℝ × S) → (ℝ × S) → ℝ` are time-translation invariant
+(`Ki (t₁ + h, x₁) (t₂ + h, x₂) = Ki (t₁, x₁) (t₂, x₂)`) and their double integrals at base `(0, x)`
+are independent of the sphere point `x ∈ S` (sphere homogeneity), then shifting time by `-t₁` and
+averaging over `S` equates the triangle integral with `K1` on edge 1 to the triangle integral with
+`K2` on edge 1 (moving the opposite edge `(j, l)` to an incident edge `((0, x₀), j')`)! -/
 theorem cylinder_triangle_opposite_edge_shift
     {S : Type*} [MeasurableSpace S] (σ : Measure S) [IsFiniteMeasure σ]
     (hσ_pos : 0 < σ.real univ)
@@ -239,6 +292,13 @@ theorem cUGNormConst_nonneg : 0 ≤ cUGNormConst := by
   unfold cUGNormConst
   positivity
 
+/-- **Normal-Chart `U`-Triangle vs. 6D Euclidean `G`-Triangle Bound with Mismatched Cutoffs
+(the paper)**:
+for ANY `R ≥ 1` and ANY smooth chart edge cutoffs `(d₁, d₂, d₃)` on `{max ‖z‖ ‖w‖ ≤ R / 2}` (holding
+unconditionally for BOTH cylinder chord cutoffs `cylNormalDist R` and physical scaled-chart cutoffs
+`scaledChartMap R`), the difference between the normal-coordinate `U`-triangle integral with chart
+cutoff `d_i > η` and the full 6D Euclidean `G`-triangle integral with Euclidean cutoff `e_i > η` is
+bounded for ALL `η > 0` by `cUGNormConst * R^{-2} + err(η)` where `err(η) → 0` as `η ↓ 0`! -/
 theorem u_vs_euclidean_triangle_mismatched_cutoffs_bound_R3
     {R CR r0 cLo cHi : ℝ} (hR : 1 ≤ R)
     {d1 d2 d3 : R3 × R3 → ℝ}
@@ -596,7 +656,7 @@ def Section11CylinderKernelData.toCylinderCurvatureKernelBounds
         (Filter.Eventually.of_forall fun _ => sq_nonneg _)
         (Filter.Eventually.of_forall fun _ _ => mem_univ _)
     have hUF := (continuum_fourth_row_UF_integral_bound μ
-      d.hR hη d.hc0 d.hc1 d.hcfp d.hc2 (by positivity : 0 ≤ 1 / (8 * Real.pi ^ 2))
+      d.hR hη.le d.hc0 d.hc1 d.hcfp d.hc2 (by positivity : 0 ≤ 1 / (8 * Real.pi ^ 2))
       hD_row_m hF_row_m.aestronglyMeasurable
       (fun b _ => d.hFkern_nn d.base b) hBR_le
       (fun b hb => by rw [abs_sub_comm]; exact d.hsup d.base b (lt_trans hη hb))
@@ -809,7 +869,7 @@ def Section11CylinderKernelData.toCylinderCurvatureKernelBounds
             (∫ p : α × α, (Uη d.base p.1) ^ 2 * (Uη p.1 p.2) ^ 2 * (Uη p.2 d.base) ^ 2 ∂(μ.prod μ))| ≤
           6 * d.c0 * d.c2 * d.c83 ^ 4 * R⁻¹ ^ 2 := by
       rw [← integral_sub hFtri_int hUtri_int]
-      exact hFU.2
+      exact abs_integral_le_integral_abs.trans hFU.2
     -- 2. Cylinder `U_η` tail bound on `{R / 5 ≤ max (D base p.1) (D p.2 base)}`:
     let χη : α → α → ℝ := fun a b => if η < d.D a b then 1 else 0
     have hχη_m : Measurable (Function.uncurry χη) :=

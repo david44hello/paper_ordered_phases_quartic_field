@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.Latitude
 public import Ordered.Proofs.SlabRectangles
-public import Ordered.Proofs.SlabReadings
 
 /-! Reading each retained interval using the same physical observation
 as on the full outward arc. The rotation is applied only to the first
@@ -28,12 +27,35 @@ structure Coordinates (D : Cells k) (a : Motion.Axes v) (c : E) (R : ℝ)
   measurable : ∀ (f : Test) (m : ℕ),
     Measurable (fun y => D.level a c R f (piece y m))
   periodic : ∀ᵐ y ∂σ, ∀ m i t, Function.Periodic (piece y m i t) (2*π)
-  rotate : ∀ᵐ y ∂σ, ∀ m i t θ,
+  rotate : ∀ᵐ y ∂σ, ∀ m, ∀ᵐ t : ℝ, ∀ i θ,
     piece (T y) m i t θ = piece y m i t (θ - angle n)
-  agree : ∀ᵐ ω ∂L.law.toMeasure, ∀ m i t θ, t ∈ Ioo (start R j) (stop R j) →
+  agree : ∀ᵐ ω ∂L.law.toMeasure, ∀ m, ∀ᵐ t : ℝ, ∀ i θ, t ∈ Ioo (start R j) (stop R j) →
     piece (x ω) m i t θ = full ω m i t θ
   limit : ∀ f : Test, f ∈ regionTests (annulus c R) → ∀ᵐ ω ∂L.law.toMeasure,
     Tendsto (fun m => D.level a c R f (full ω m)) atTop (𝓝 (L.lift ω f))
+
+/-- A reading is an integral over time, so almost every time suffices. -/
+theorem level_restrict_ae (hR : 0 < R) (f : ↥(regionTests (slab c R n j))) {Z W : Values k}
+    (h : ∀ᵐ t : ℝ, ∀ i θ, t ∈ Ioo (start R j) (stop R j) → Z i t θ = W i t θ) :
+    D.level a c R f.val Z = D.level a c R f.val W := by
+  unfold level
+  apply integral_congr_ae
+  filter_upwards [ae_restrict_of_ae h] with t h
+  refine Finset.sum_congr rfl fun i _ => ?_
+  by_cases ht : t ∈ Ioo (start R j) (stop R j)
+  · simp only [h i _ ht]
+  · simp only [D.support hR a j f ht,zero_mul]
+
+theorem level_rotate_ae (α : ℝ) (f : Test) {Z W : Values k}
+    (hp : ∀ i t, Function.Periodic (Z i t) (2*π))
+    (h : ∀ᵐ t : ℝ, ∀ i θ, W i t θ = Z i t (θ-α)) :
+    D.level a c R f W = D.level a c R (pull (a.rotation α) (c-a.rotation α c) f) Z := by
+  refine Eq.trans ?_ (D.level_rotate a c R α f hp (W := fun i t θ => Z i t (θ-α))
+    fun _ _ _ => rfl)
+  unfold level
+  apply integral_congr_ae
+  filter_upwards [ae_restrict_of_ae h] with t h
+  simp only [h]
 
 namespace Coordinates
 variable (p : Coordinates D a c R L j σ x T)
@@ -49,14 +71,14 @@ theorem read_full (hR : 0 < R) (hn : 0 < n) (f : ↥(regionTests (slab c R n j))
   have h := p.limit f.val (f.property.trans (slab_subset hR hn (Nat.le_of_lt_succ j.isLt)))
   filter_upwards [p.agree,h] with ω he hl
   refine Tendsto.limUnder_eq (hl.congr' (Eventually.of_forall fun m => ?_))
-  exact (D.level_restrict hR a j f (he m)).symm
+  exact (level_restrict_ae hR f (he m)).symm
 
 theorem read_rotate (f : Test) :
     ∀ᵐ y ∂σ, p.read (T y) f =
       p.read y (pull (a.rotation (angle n)) (c-a.rotation (angle n) c) f) := by
   filter_upwards [p.periodic,p.rotate] with y hp hr
   exact congrArg (limUnder atTop) (funext fun m =>
-    D.level_rotate a c R (angle n) f (hp m) (hr m))
+    level_rotate_ae (angle n) f (hp m) (hr m))
 
 def localRead (hR : 0 < R) (hn : 0 < n) :
     SlabReadings.Local L c (a.rotation (angle n)) R n j.val σ x T where

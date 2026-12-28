@@ -3,6 +3,7 @@ module
 public import Ordered.Proofs.Thermal.Foundations
 public import Ordered.Proofs.Thermal.PairBootstrap
 public import Ordered.Proofs.Thermal.ProductGraph
+
 @[expose] public section
 noncomputable section
 namespace Ordered.Thermal

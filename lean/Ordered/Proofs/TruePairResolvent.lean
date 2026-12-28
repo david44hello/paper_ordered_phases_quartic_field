@@ -1,8 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.TruePairSmear
-public import Ordered.Proofs.ScaleHeat
-public import Ordered.Proofs.TruePairModel
 
 /-! The bounded change of resolvent at fixed mass. The square-row bound
 is deduced from the same free heat blocks used for the vacuum estimates. -/

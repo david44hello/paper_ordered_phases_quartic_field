@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.ThermalAction
 public import Ordered.Proofs.Parity
-public import QuarticField.Finite
 
 /-!
 # The graph Gibbs integral in physical and counting coordinates

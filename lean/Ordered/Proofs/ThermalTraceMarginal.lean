@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.ThermalTraceLaw
-public import Ordered.Proofs.Thermal.ReplicaTrace
 
 /-! Normalized antipodal densities, their marginals and
 square-root tests for the finite transfer estimate. -/

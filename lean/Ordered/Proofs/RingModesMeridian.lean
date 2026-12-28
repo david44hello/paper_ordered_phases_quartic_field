@@ -3,7 +3,6 @@ module
 public import Ordered.Proofs.LatitudeHeatEdges
 public import Ordered.Proofs.ChartsEnergy
 public import Ordered.Proofs.LongitudeMatrix
-public import Ordered.Proofs.LongitudeSpectrum
 
 /-!
 # The actual meridian pencil in orthonormal coordinates

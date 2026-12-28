@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.LongitudeBoundTime
-public import Ordered.Proofs.LongitudeTail
 
 @[expose] public section
 noncomputable section

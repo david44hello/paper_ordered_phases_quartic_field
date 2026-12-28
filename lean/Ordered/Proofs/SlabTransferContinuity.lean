@@ -3,7 +3,6 @@ module
 public import Ordered.Proofs.SlabTransferBridge
 public import Mathlib.MeasureTheory.Measure.RegularityCompacts
 public import Mathlib.Topology.UniformSpace.Uniformizable
-public import Ordered.Proofs.SlabTransferNetwork
 
 /-! Section 24. Strong continuity for jointly measurable circle actions. -/
 @[expose] public section

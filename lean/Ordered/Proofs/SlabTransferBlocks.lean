@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.SlabTransferNetwork
 public import Mathlib.Analysis.Complex.OperatorNorm
-public import Ordered.Proofs.SlabTransferKernel
 
 /-! Section 24. From a single complex integral operator to the two real blocks. -/
 @[expose] public section

@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.LineOperatorDensity
-public import Ordered.Proofs.SlabTransferKernel
 
 /-! Section 22. The integral operator associated to a square-integrable
 slice kernel. The Hilbert–Schmidt estimate holds for differences without

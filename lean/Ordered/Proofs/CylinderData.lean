@@ -1,18 +1,8 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
-public import Ordered.Proofs.LatitudeRead
-public import Ordered.Proofs.ScaleObserved
-public import Ordered.Proofs.Collars
-public import Ordered.Proofs.CollarsVolume
-public import Ordered.Proofs.Profile
-public import Ordered.Proofs.SpecChange
-public import Ordered.Proofs.ThermalLoop
-public import Ordered.Proofs.ThermalProfile
-public import Ordered.Proofs.ProfileRingAssembly
-public import Ordered.Proofs.LatitudeRefinement
-public import Ordered.Proofs.MeridianLoop
-public import Ordered.Proofs.MeridianProcessLoop
-public import Ordered.Proofs.SlabRectangles
+public import Ordered.Proofs.CylinderPaths
+public import Ordered.Proofs.RingLoopAssembly
+public import Ordered.Proofs.LatitudeGeoAssembly
 
 /-! The two graph approximations and the data on the continuous
 cylinder. At fixed radius the same traces enter the pressure comparison,
@@ -26,69 +16,25 @@ open SlabTransfer Pressure SlabTimes Angular WeakSlabs SlabPieces
 
 namespace CylinderData
 
-variable {G : Type} [NormedAddCommGroup G] [InnerProductSpace ℂ G]
-    {R : ℝ} {n : ℕ} {D : Traces} {P : Annulus G R D} {ρ : ℝ → G →L[ℂ] G}
-    {X S : Type} [MeasurableSpace X] [MeasurableSpace S]
-    {μ : Measure X} [IsProbabilityMeasure μ] {r : SlabRotation μ} {J : Slice r ρ}
-    {L : RingLaw} {v c : E} {a : Motion.Axes v}
-
-/-- The finite paths before tilt. It suffices to read truncated
-longitude functions before and after ordinary translation of longitude. -/
-structure Insertions (p : Pieces S P J n) (L : RingLaw) (c : E) (a : Motion.Axes v) where
-  x : L.Ω → Fin (n+1) → S
-  measurable : Measurable x
-  posA : SewnPath.Positive p.A
-  posB : SewnPath.Positive p.B
-  prob : SewnPath.RectangleLaw (Y := fun _ => S) L.law.toMeasure x p.A p.B p.events
-    (fun i => (p.gaps i).op) (D.mass R)
-  k : ℕ
-  cells : Latitude.Cells k
-  reads : ∀ j, Latitude.Coordinates cells a c R L j (p.σ j)
-    (fun ω => x ω j) ((p.paths j).action.act (angle n))
-
-def Insertions.rectangles {p : Pieces S P J n} (h : Insertions p L c a)
-    (hR : 0 < R) (hn : 0 < n) : p.Rectangles L c (a.rotation (angle n)) where
-  x := h.x
-  measurable := h.measurable
-  posA := h.posA
-  posB := h.posB
-  prob := h.prob
-  read j := (h.reads j).localRead hR hn
-
-def PathsAt (L : RingLaw) (c : E) (a : Motion.Axes v) (P : Annulus G R D)
-    (ρ : ℝ → G →L[ℂ] G) (n : ℕ) : Prop :=
-  ∃ (X S : Type) (_ : MeasurableSpace X) (_ : MeasurableSpace S)
-    (μ : ProbabilityMeasure X) (r : SlabRotation μ.toMeasure)
-    (J : Slice r ρ) (p : Pieces S P J n), Nonempty (Insertions p L c a)
-
-theorem PathsAt.events (h : PathsAt L c a P ρ n) (hR : 0 < R) (hn : 0 < n) :
-    Matched.LoopEvents L c (a.rotation (angle n)) P ρ n := by
-  obtain ⟨X,S,mX,mS,μ,r,J,p,⟨h⟩⟩ := h
-  exact ⟨X,S,mX,mS,μ,r,J,p,⟨h.rectangles hR hn⟩⟩
-
+variable {R : ℝ} {v : E}
 variable {p : Parameters}
 
 structure Placement (p : Parameters) (hR : 0 < R) (c : E) (a : Motion.Axes v)
     (L : Collars.Lattices p.coupling p.mass) (J : Profile.Budget) (b : ℝ)
-    (hc : Longitude.GaussianSites.DegreeFour) where
-  cubic : Bulk.CubicFamily p R
-  free : cubic.FreeData
+    (hc : Longitude.GaussianSites.DegreeFour) (cylinder : Profile.Cylinder R) where
   D : ℕ → Traces
-  loop : ∀ m, MeridianApprox.ProcessLoop R (D m)
-  charts : Profile.Annular.Data J L p.positive R b D
-  cells : ∀ i, Latitude.Regular (charts.count i)
-  diagonal : charts.Diagonals a c cells hc (cubic.sequence.placed c)
-  paths : ∀ n, 0 < n → ∀ᶠ m in atTop,
-    PathsAt (charts.law a c cells hc m) c a ((loop m).input.annulus hR) (loop m).rotation n
+  charts : Profile.Annular.Data J L p.positive R b D cylinder
+  many : Tendsto charts.count atTop atTop
 
-def Built (p : Parameters) (laws : Thermal.Laws) : Prop :=
+def Built (p : Parameters) (laws : Thermal.Laws) (E₀ : Elliptic) : Prop :=
   ∃ (Q : Collars.CubeLimits p.coupling p.mass) (J₀ : Profile.Budget) (b : ℝ),
     let J := Profile.withConstants J₀
     let L := Q.lattices laws.prediction laws.signed
-    ∀ᶠ R : ℝ in atTop, ∀ hR : 0 < R, ∀ v : E, ∀ a : Motion.Axes v, ∀ c : E,
-      ‖c‖ ≤ R → Nonempty (Placement p hR c a L J b laws.gaussian)
+    ∀ᶠ R : ℝ in atTop, ∀ hR : 1 ≤ R, ∀ v : E, ∀ a : Motion.Axes v, ∀ c : E,
+      ‖c‖ ≤ R → Nonempty (Placement p (zero_lt_one.trans_le hR) c a L J b laws.gaussian ⟨E₀ R hR⟩)
 
-theorem Built.matched {laws : Thermal.Laws} (h : Built p laws) :
+theorem Built.matched {laws : Thermal.Laws} {E₀ : Elliptic} (h : Built p laws E₀)
+    (hz : p.field = 0) (T : ScaleEvolution.Calculus) :
     ∃ A B, 0 ≤ A ∧ 0 ≤ B ∧ MatchedLimits p A B := by
   obtain ⟨Q,J₀,b,h⟩ := h
   let J := Profile.withConstants J₀
@@ -105,18 +51,39 @@ theorem Built.matched {laws : Thermal.Laws} (h : Built p laws) :
   refine ⟨A,max 0 (Collars.comparisonCost Φ w C B),hA,le_max_left _ _,?_⟩
   filter_upwards [h,eventually_ge_atTop (1:ℝ)] with R h hR
   intro hr v a c hc
-  obtain ⟨P⟩ := h hr v a c hc
-  refine ⟨P.charts.law a c P.cells laws.gaussian,P.cubic.sequence,P.cubic.diagonal P.free,
-    (P.charts.refined a c P.cells laws.gaussian P.diagonal).limits,
-    P.D,(fun m => (P.loop m).space),(fun _ => inferInstance),(fun _ => inferInstance),
-    (fun _ => inferInstance),(fun m => (P.loop m).rotation),(fun m => (P.loop m).input),
+  obtain ⟨P⟩ := h hR v a c hc
+  obtain ⟨G⟩ := P.charts.exists_geometry a c P.many rfl rfl hz
+  choose M hM using fun m => RingLoop.exists_loop P.charts a c (P.charts.regular a) laws.gaussian m hr
+  refine ⟨P.charts.law a c (P.charts.regular a) laws.gaussian,G.cartesian.family.sequence,
+    G.cartesian.family.diagonal G.cartesian.free,
+    G.observations laws.gaussian rfl rfl (P.charts.bands a P.many) T,
+    P.D,(fun m => (M m).space),(fun _ => inferInstance),(fun _ => inferInstance),
+    (fun _ => inferInstance),(fun m => (M m).rotation),(fun m => (M m).input),
     Eventually.of_forall (P.charts.constant laws),?_,?_⟩
   · intro ε hε
-    exact (P.charts.pr_change laws.gaussian hb ε hε).mono fun i hi =>
+    exact (P.charts.pr_change T laws.gaussian hb ε hε).mono fun i hi =>
       hi.trans (add_le_add_left (mul_le_mul_of_nonneg_right (le_max_right _ _) (sq_nonneg R)) _)
   · intro n hn
-    exact (P.paths n hn).mono fun i hi => (hi.events hr hn).disintegrates
+    exact Eventually.of_forall fun i => ((hM i n hn).events hr hn).disintegrates
 
 end CylinderData
+
+variable {p : Parameters} {K : Specification} {lo hi : State}
+
+theorem finite_ball_of_cylinder (pub : Goel p K lo hi) (surface : Surface.Inputs p)
+    (tori : TorusInputs p) (pw : PeroniWeber p) (laws : Thermal.Laws)
+    (E₀ : CylinderData.Elliptic) (T : ScaleEvolution.Calculus) (h : CylinderData.Built p laws E₀) :
+    UniformQuantitative p := by
+  obtain ⟨_,_,hA,hB,hm⟩ := h.matched pub.zeroField T
+  exact (finite_ball_from_matched pub surface tori pw hA hB hm).uniform pub
+
+theorem classification_of_cylinder (pub : Goel p K lo hi) (surface : Surface.Inputs p)
+    (tori : TorusInputs p) (pw : PeroniWeber p)
+    (hsub : p.mass < criticalMass p) (z : PeriodicInputs p) (laws : Thermal.Laws)
+    (E₀ : CylinderData.Elliptic) (T : ScaleEvolution.Calculus) (h : CylinderData.Built p laws E₀) :
+    Classification p K lo hi := by
+  obtain ⟨_,_,hA,hB,hm⟩ := h.matched pub.zeroField T
+  exact classification_from_matched pub surface tori pw hsub z hA hB hm
+
 end Ordered
 end

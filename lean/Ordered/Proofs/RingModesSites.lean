@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.RingModesSampling
-public import Ordered.Proofs.RingModesCovariance
 
 /-!
 # Finite Gaussian sites on the normalized volume labels

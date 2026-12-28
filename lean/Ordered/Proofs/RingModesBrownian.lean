@@ -7,8 +7,6 @@ public import Mathlib.Probability.BrownianMotion.Basic
 public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
 public import Mathlib.Topology.Separation.CompletelyRegular
-public import Ordered.Proofs.LongitudeGaussian
-public import Ordered.Proofs.RingModesOscillator
 
 /-!
 # A concrete source for the scalar oscillators

@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.LineOperatorKernel
-public import Ordered.Proofs.LineOperatorDensity
 
 /-! Section 22. An endpoint moment strictly above two suffices.
 The conjugate exponent belongs to the free density under the line law,

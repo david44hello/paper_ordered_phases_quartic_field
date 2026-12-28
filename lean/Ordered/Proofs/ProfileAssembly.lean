@@ -7,7 +7,7 @@ public import Ordered.Proofs.ProfileDiagonal
 /-!
 # Physical data for the two chart comparisons
 
-Sections 18 to 21 and 23 of the paper.
+Keep the physical mesh data and use stochastic comparison to transport pressure.
 -/
 
 @[expose] public section
@@ -154,7 +154,7 @@ theorem contrast_eq (mu : ℝ) (ha : ∀ i, a i ∈ Icc (1:ℝ) 5) (i : ℕ) :
 end Grids
 
 /-- Cartesian family and limits required for the chosen ring diagonal.
-The scale models must include the two-vertex exterior residual of
+The physical meshes must include the two-vertex exterior residual of
 Cartesian.exterior_shift. The scalar convergence tests each of the four
 stable row combinations with one symmetric cutoff. -/
 structure Matching (J : Kernel R B) (L : Lattices lam mu)
@@ -163,8 +163,9 @@ structure Matching (J : Kernel R B) (L : Lattices lam mu)
   C : ℕ → Cartesian R lam mu
   scale : ∀ v, Law.Matched (fun i => Z.KLaw ha i v)
     (fun i => (C i).law (ramp R hb) (ha i) v)
-  rows : ScalarRows L J.K (ramp R hb) x (Z.KLaw ha)
-    (fun i => (C i).law (ramp R hb) (ha i))
+  rows : Tendsto (fun i => ((Z.KLaw ha i true).shift - (Z.KLaw ha i false).shift) -
+      (((C i).law (ramp R hb) (ha i) true).shift - ((C i).law (ramp R hb) (ha i) false).shift))
+    atTop (𝓝 (∫ t in Ioc 0 (period R), (ramp R hb).curved (chartShift L J.K) x t))
   V : ℝ
   M : ℝ
   D : ℝ
@@ -176,11 +177,11 @@ namespace Matching
 variable {J : Kernel R B} {hb : 0 < b} {Z : Grids B R lam hb a}
   {ha : ∀ i, a i ∈ Icc (1:ℝ) 5} {P : Cubes L hH} (Y : Matching J L Z ha x P)
 
-theorem transport (hx : x ∈ Icc (1:ℝ) 5) :
+theorem transport (T₀ : ScaleEvolution.Calculus) (hx : x ∈ Icc (1:ℝ) 5) :
     Tendsto (fun i => (Z.sample mu i).masked - (Z.sample mu i).physical -
       (Y.C i).change (ramp R hb) (ha i)) atTop
       (𝓝 (∫ t in Ioc 0 (period R), (ramp R hb).curved (chartShift L J.K) x t)) := by
-  refine (Law.transport Y.scale (scalar_limit hx Y.rows)).congr fun i => ?_
+  refine (Law.transport T₀ Y.scale Y.rows).congr fun i => ?_
   rw [Z.contrast_eq mu ha i]
   rfl
 

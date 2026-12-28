@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.MeridianDensityReflection
 public import Mathlib.Analysis.PSeries
-public import Ordered.Proofs.MeridianDensityIdentify
 
 /-! Section 22. Symmetric Fourier cutoffs at coincident times. -/
 @[expose] public section

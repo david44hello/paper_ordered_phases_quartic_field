@@ -1,9 +1,9 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
-public import Mathlib.Probability.Process.FiniteDimensionalLaws
-public import Std.Tactic.BVDecide.Normalize.Prop
 public import Ordered.Model
 public import QuarticField.Coordinates
+public import Mathlib.Probability.Process.FiniteDimensionalLaws
+public import Std.Tactic.BVDecide.Normalize.Prop
 
 @[expose] public section
 noncomputable section

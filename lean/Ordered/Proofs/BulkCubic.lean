@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.BulkGrid
-public import Ordered.Proofs.BulkDiagonal
 
 /-! The graph at the physical profile. The coefficients below specialize
 (match:cubic) to a = p, with k = λ and d∞(1) = μ. They determine an
@@ -24,7 +23,7 @@ def remainder (p : Parameters) (n : ℕ) (ref : Scale.Graph I) (i : I) :=
     96 * (p.coupling ^ 2 * mesh n ^ 3 * (∑' x : Site, green n x ^ 3) -
       p.coupling * Scale.single ref.w (fun j => ref.lam j * ref.C i j ^ 3))
 
-/-- The finite graph data to be supplied by the exact-chart construction.
+/-- The finite graph data of the exact-chart construction.
 There is no restriction on the exterior remainders. -/
 structure Cubic (p : Parameters) (n : ℕ) (D : Finset Site) (J : I → I → ℝ)
     (ref : Scale.Graph I) where

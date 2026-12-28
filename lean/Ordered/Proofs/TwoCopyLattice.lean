@@ -4,7 +4,6 @@ public import QuarticField.Statements
 public import Ordered.Proofs.Parity
 public import Ordered.Proofs.Ordering
 public import Ordered.Proofs.TwoCopyTransfer
-public import Ordered.Proofs.ComparisonCylinders
 
 /-! Section 3. The block average is lifted to the covering lattice and
 periodized by summing the weights over each residue class. In this form

@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.MeridianApproxSmoothing
-public import Ordered.Proofs.MeridianApproxClosure
 
 /-! Section 22. Hölder multiplication and reflected insertions. -/
 @[expose] public section

@@ -17,8 +17,7 @@ variable {R b lam mu M : ℝ} {B : Budget} {L : Lattices lam mu}
     {D : ℕ → Traces} {hl : 0 < lam}
 
 structure Data (B : Budget) (L : Lattices lam mu) (hl : 0 < lam) (R b : ℝ)
-    (D : ℕ → Traces) where
-  cylinder : Cylinder R
+    (D : ℕ → Traces) (cylinder : Cylinder R) where
   calibrated : withConstants B = B
   width : 0 < b
   count : ℕ → ℕ
@@ -35,9 +34,9 @@ structure Data (B : Budget) (L : Lattices lam mu) (hl : 0 < lam) (R b : ℝ)
 
 namespace Data
 
-variable (A : Data B L hl R b D)
+variable {cylinder : Cylinder R} (A : Data B L hl R b D cylinder)
 
-def kernel := A.cylinder.forBudget B A.calibrated
+def kernel := cylinder.forBudget B A.calibrated
 
 def mesh (i j : ℕ) := graph A.kernel (A.two i) hl mu j
 
@@ -51,7 +50,7 @@ theorem constant (h : Thermal.Laws) (i : ℕ) :
     (D i).ThermalBound (Thermal.areaBound lam mu B.fp * R^2) :=
   (A.traces i).constantTraces.thermal h
 
-theorem tests (hm : ∀ t ∈ Icc (1:ℝ) 5, |L.flat.bulk t| ≤ M)
+theorem tests (T₀ : ScaleEvolution.Calculus) (hm : ∀ t ∈ Icc (1:ℝ) 5, |L.flat.bulk t| ≤ M)
     (φ : ℕ → ℕ) (hφ : StrictMono φ) (a : ℕ → ℝ) (ha : ∀ i, a i ∈ Icc (1:ℝ) 5)
     (x : ℝ) (hx : x ∈ Icc (1:ℝ) 5) (ht : Tendsto a atTop (𝓝 x))
     (m : ℕ → ℕ) (hlow : ∀ i, A.lower (φ i) ≤ m i) (hfin : Tendsto m atTop atTop) :
@@ -59,11 +58,11 @@ theorem tests (hm : ∀ t ∈ Icc (1:ℝ) 5, |L.flat.bulk t| ≤ M)
   obtain ⟨N,hlo,hhi⟩ := dyadic_side A.kernel.K.hR
   obtain ⟨Z,P,he,⟨Y⟩⟩ := A.matching N hlo hhi φ hφ a ha x hx ht m hlow hfin
   intro δ hd
-  filter_upwards [finite_compare A.kernel hm ha hx ht Z hlo hhi P Y δ hd] with i hi
+  filter_upwards [finite_compare T₀ A.kernel hm ha hx ht Z hlo hhi P Y δ hd] with i hi
   rw [he i] at hi
   exact hi
 
-theorem pr_change (hc : Longitude.GaussianSites.DegreeFour)
+theorem pr_change (T₀ : ScaleEvolution.Calculus) (hc : Longitude.GaussianSites.DegreeFour)
     (hm : ∀ t ∈ Icc (1:ℝ) 5, |L.flat.bulk t| ≤ M) :
     UpperLimit (fun i => (D i).change R) (areaCost B L b M * R^2) := by
   intro δ hd
@@ -81,7 +80,7 @@ theorem pr_change (hc : Longitude.GaussianSites.DegreeFour)
   obtain ⟨x,hx,ψ,hψ,ht⟩ := isCompact_Icc.tendsto_subseq (fun i => ha (φ i))
   let ρ := φ ∘ ψ
   have hρ : StrictMono ρ := hφ.comp hψ
-  obtain ⟨i,hi⟩ := (A.tests hm ρ hρ (a ∘ ρ) (fun i => ha _) x hx ht (m ∘ ρ)
+  obtain ⟨i,hi⟩ := (A.tests T₀ hm ρ hρ (a ∘ ρ) (fun i => ha _) x hx ht (m ∘ ρ)
     (fun i => hlow _) (hfin.comp hρ.tendsto_atTop) _ hd').exists
   apply hf (ψ i)
   change (D (ρ i)).change R ≤ _

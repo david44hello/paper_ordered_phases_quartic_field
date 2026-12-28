@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.MeridianDensityFock
-public import Ordered.Proofs.MeridianDensityRings
 
 /-! Section 22. The untwisted and twisted free gaps on symmetric chaos. -/
 @[expose] public section

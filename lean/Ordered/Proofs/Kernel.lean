@@ -1,9 +1,8 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
+public import Ordered.Proofs.Interior
 public import Mathlib.MeasureTheory.Function.FactorsThrough
 public import Mathlib.Probability.Kernel.Composition.IntegralCompProd
-public import Ordered.Proofs.Interior
-public import QuarticField.Boundary
 
 /-! Section 25. Predicting a bounded interior observable from the trace.
 We test the conditional law on one interior event at a time after restricting

@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.CylinderNormal
-public import Ordered.Proofs.CylinderSwap
 
 /-! Both cutoff triangle integrals are absolutely convergent. Exchange
 two vertices at fixed first integration variable, then swap integrals.

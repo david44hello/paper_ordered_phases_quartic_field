@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.ThermalImages
 public import Mathlib.Topology.Separation.CompletelyRegular
-public import Ordered.Proofs.Thermal.PairBootstrap
 
 /-! Split the weighted line correction over the physical period and
 the windings. Either of the two nearest lifts gives the same sum. -/

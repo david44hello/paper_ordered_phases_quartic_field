@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.ThermalInfoPin
 public import Ordered.Proofs.ThermalInfoMixed
-public import Ordered.Proofs.ThermalInfoStrip
 
 /-! The open strip as a pinned subgraph of the original circle.
 This realizes each conditional bridge as an external-field quartic law. -/

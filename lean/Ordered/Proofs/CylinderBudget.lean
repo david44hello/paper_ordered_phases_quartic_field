@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
-public import Ordered.Proofs.CylinderPhysical
-public import Ordered.Proofs.ProfileAssembly
+public import Ordered.Proofs.CylinderTriangleLimit
 
 /-! From the analytic data at a fixed radius to the estimates on
 the scalar transport. All three numerical bounds are independent
@@ -21,18 +20,18 @@ def withConstants (B : Budget) : Budget :=
   { B with fp := Homogeneous.fp, fourth := fourthConstant, triangle := triangleConstant }
 
 structure Cylinder (R : ℝ) where
-  F : LocalRows
-  G : LocalRows
   K : Resolution R
-  chart : NormalChart K.physical.pos
-  limits : K.Limits F G
 
 variable {R : ℝ} (A : Cylinder R) (B : Budget)
 
+/-- The representatives are relative. Only the changes in the diagonal,
+cube, corrected fourth and triangle rows occur in scalar transport. -/
+def baseRows : LocalRows := ⟨0,0,0,0⟩
+
 def Cylinder.kernel : Kernel R (withConstants B) where
-  F := A.F
-  G := A.G
-  K := (A.limits.data A.chart).toCylinderCurvatureKernelBounds
+  F := baseRows
+  G := A.K.shifted baseRows
+  K := ((A.K.limits baseRows).data (Chart.chart A.K.physical.pos)).toCylinderCurvatureKernelBounds
   fp := le_rfl
   fourth := le_rfl
   triangle := le_rfl

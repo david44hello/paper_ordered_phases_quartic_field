@@ -1,12 +1,11 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
-public import Std.Tactic.BVDecide.Normalize.Prop
 public import QuarticField.Boundary
 public import Aesop.Main
-public import QuarticField.Fields
+public import Std.Tactic.BVDecide.Normalize.Prop
 
 /-! Adapted from QuarticField.{Split, Conditioning, GibbsKernel, RestrictedKernel,
-Reindex, MixIntegral} in 287. Copyright (C) Dave Goel 2026--now. Apache-2.0.
+Reindex, MixIntegral} in the author's earlier library. Copyright (C) Dave Goel 2026--now. Apache-2.0.
 The namespaces and imports are local to this development. -/
 
 @[expose] public section

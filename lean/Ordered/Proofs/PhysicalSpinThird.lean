@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.PhysicalSpinComparison
 public import Ordered.Proofs.PhysicalSpinPublished
-public import Ordered.Proofs.PhysicalSpinField
 
 /-! The two inequalities of [J, Theorem 3.1] for an arbitrary finite
 ferromagnetic quartic system in nonnegative external fields. No

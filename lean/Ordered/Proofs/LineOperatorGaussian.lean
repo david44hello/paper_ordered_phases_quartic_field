@@ -3,7 +3,6 @@ module
 public import Ordered.Proofs.LineOperatorMartingale
 public import Mathlib.Probability.Distributions.Gaussian.Real
 public import Mathlib.Topology.UniformSpace.Uniformizable
-public import Ordered.Proofs.SlabTransferEdge
 
 /-! Section 22. One normalized Gaussian coordinate in the symmetric
 or antisymmetric endpoint basis. A correlation r changes the two variances

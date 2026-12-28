@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.ThermalBox
-public import Ordered.Proofs.ThermalCubicSum
 
 /-! Section 21. Uniformity of the mass window for the infinite-lattice
 subtractions used at every size of the rectangular comparison. -/

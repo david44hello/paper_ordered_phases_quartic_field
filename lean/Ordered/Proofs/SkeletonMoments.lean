@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.SkeletonFourth
-public import Ordered.Proofs.SkeletonSigns
 
 /-!
 # Counting-coordinate moments and differentiation in the bare masses

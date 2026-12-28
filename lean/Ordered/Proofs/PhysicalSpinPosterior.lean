@@ -3,8 +3,6 @@ module
 public import Ordered.Proofs.PhysicalSpinNoise
 public import Ordered.Proofs.TruePairMean
 public import Ordered.Proofs.ThermalObservation
-public import Ordered.Proofs.TruePairMass
-public import Ordered.Proofs.TruePairTilt
 
 /-! Gaussian observations of the centered spin vector. Observing the
 decremented model restores the original quadratic coefficient, while

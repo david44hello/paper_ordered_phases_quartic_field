@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.SlabTransferKernel
-public import Ordered.Proofs.Chain
 
 /-! Section 24. The full matrix amplitude and the edge interface. -/
 @[expose] public section

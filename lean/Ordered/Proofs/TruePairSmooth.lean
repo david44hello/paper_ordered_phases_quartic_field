@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.TruePairDisplacement
-public import Ordered.Proofs.TruePairResolvent
 
 /-! Free resolvent calculus in the weighted graph. The second-power rows
 and the resolvent increment suffice for both families of signed smears. -/

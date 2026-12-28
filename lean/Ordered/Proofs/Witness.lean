@@ -1,10 +1,10 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
+public import QuarticField.Extremal
+public import QuarticField.Consistency
 public import Mathlib.Dynamics.Ergodic.Ergodic
 public import Mathlib.MeasureTheory.Constructions.ProjectiveFamilyContent
 public import Mathlib.MeasureTheory.Measure.MeasuredSets
-public import QuarticField.Extremal
-public import QuarticField.Consistency
 
 /-! Section 3. Translation-invariant events and extremality of DLR laws.
 Finite test-coordinate cylinders suffice even on the uncountable product of smear

@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.LineOperatorMoment
-public import Ordered.Proofs.SlabTransferBridge
 
 /-! Section 22. The positive operator on one line interval and
 operator norm continuity in its path weight. -/

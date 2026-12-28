@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.ThermalSource
-public import Ordered.Proofs.SkeletonSigns
 
 /-! Two boundary predictors for an induced subgraph, using the
 ordinary finite-dimensional Gibbs density for both laws. -/

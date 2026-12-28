@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.ThermalTrace
-public import Ordered.Proofs.ThermalTraceBounds
 
 /-! Section 9. The log trace of each even transfer power is discretely
 convex. Consequently the two-period difference decreases. Only kernel

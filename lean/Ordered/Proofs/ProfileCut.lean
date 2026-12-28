@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.ProfileCharts
-public import Ordered.Proofs.ProfileRing
 
 /-!
 # Cut partition functions and conditional buffers
@@ -61,13 +60,14 @@ theorem chart_insertion (C : Cartesian R lam mu) (U : Mask R w) (hx : x ∈ Icc 
   refine Finset.sum_subset (Finset.subset_univ _) (fun i _ hi => ?_)
   rw [C.bare U hx hi,sub_self]
 
-def eighth (B D : ℝ) := 105 * (D+B)^4
+def eighth (B D : ℝ) := 1792^4 * (D+B)^4
 
 theorem eighth_nonneg (B D : ℝ) : 0 ≤ eighth B D := by unfold eighth; positivity
 
 /-- Distribution of the spins on the cut set under an actual tilted
 law. The test-set formula is a marginal identity. The diagonal bounds
-can depend on R but are uniform along refinement at fixed R. -/
+can depend on R but are uniform along refinement at fixed R. The eighth
+moment has the constant of Bulk.Four.eighth, proved for every ferromagnet. -/
 structure Spins (L : Law) (ε V B D : ℝ) where
   n : ℕ
   eval : (Fin L.n → ℝ) → Fin n → ℝ
@@ -80,7 +80,7 @@ structure Spins (L : Law) (ε V B D : ℝ) where
   free : ∀ i, diag i ≤ D/ε
   pair : ∀ i, |(∫ x, x i^2 ∂ν) - diag i| ≤ B
   wick : ∀ i, Integrable (fun x => |x i|^8) ν ∧
-    (∫ x, |x i|^8 ∂ν) ≤ 105*(∫ x, x i^2 ∂ν)^4
+    (∫ x, |x i|^8 ∂ν) ≤ 1792^4*(∫ x, x i^2 ∂ν)^4
 
 variable {L : Law} {ε V B D : ℝ}
 
@@ -95,8 +95,16 @@ namespace Spins
 variable (P : Spins L ε V B D)
 
 def cut (h : Small ε V B D) : Cut ε V (eighth B D) := by
-  let := P.prob
-  exact Cut.of_wick P.ν h.pos h.le h.nonneg P.count P.diag P.free P.pair P.wick
+  have he := h.pos
+  refine ⟨P.n,P.ν,P.prob,P.count,fun i => ⟨(P.wick i).1,
+    (P.wick i).2.trans ((le_div_iff₀ (pow_pos he 4)).mpr ?_)⟩⟩
+  have hp : 0 ≤ ∫ x, x i ^ 2 ∂P.ν := integral_nonneg fun _ => sq_nonneg _
+  have hu : (∫ x, x i ^ 2 ∂P.ν) * ε ≤ D+B := by
+    have h' := (abs_le.mp (P.pair i)).2
+    linarith [mul_le_mul_of_nonneg_right h' he.le,(le_div_iff₀ he).mp (P.free i),
+      mul_le_of_le_one_right h.nonneg h.le]
+  rw [mul_assoc,← mul_pow]
+  exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (mul_nonneg hp he.le) hu _) (by norm_num)
 
 def partition :=
   ∫ z in {z | ∀ i, |P.eval z i| ≤ ε⁻¹}, L.boltz z ∂L.G.μ

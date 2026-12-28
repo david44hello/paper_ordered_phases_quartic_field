@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.MarkovDensity
-public import Ordered.Proofs.PairEntropy
 
 /-! The comparison costs in the chain identity. Here p and g are the
 actual single and pair densities. Positivity is only required along P. -/

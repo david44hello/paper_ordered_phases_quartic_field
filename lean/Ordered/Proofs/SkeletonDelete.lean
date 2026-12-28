@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.SkeletonMono
-public import Ordered.Proofs.SkeletonBase
 
 /-!
 # Restriction to a principal submatrix and Dirichlet pinning

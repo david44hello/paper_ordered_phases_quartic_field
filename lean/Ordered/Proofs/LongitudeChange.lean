@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.LongitudeProfile
-public import Ordered.Proofs.LongitudeModes
 
 /-! Section 11. Uniform estimates on cutoffs for interactions with
 bounded converging coefficients. There is no convergence assumption

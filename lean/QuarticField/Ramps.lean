@@ -1,10 +1,10 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
+-- The original material retains its Apache-2.0 terms. Imports adapted for this library.
+-- Copyright (C) Dave Goel 2026--now. Apache-2.0.
 public import QuarticField.Extremal
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import Std.Tactic.BVDecide.Normalize.Prop
--- The original material retains its Apache-2.0 terms. Imports adapted for this library.
--- Copyright (C) Dave Goel 2026--now. Apache-2.0.
 
 @[expose] public section
 noncomputable section

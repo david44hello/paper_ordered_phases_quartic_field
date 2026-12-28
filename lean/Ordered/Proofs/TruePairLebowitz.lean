@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.TruePairSlope
-public import Ordered.Proofs.TruePairConcavity
 
 /-! A zero-field Lebowitz bound from four reflected copies. We use a
 symmetrized observable, so the odd cross terms cancel identically. -/

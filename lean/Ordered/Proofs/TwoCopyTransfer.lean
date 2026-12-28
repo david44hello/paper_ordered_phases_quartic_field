@@ -1,9 +1,9 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
-public import Mathlib.Analysis.Convex.Integral
-public import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
 public import QuarticField.Fields
 public import Ordered.Proofs.ComparisonCylinders
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
 
 /-! Section 3. Pass a moment of a difference of two independent copies
 to the continuum, then transfer it to two different states. -/

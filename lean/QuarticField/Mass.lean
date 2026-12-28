@@ -1,11 +1,11 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
+-- The original material retains its Apache-2.0 terms. Imports adapted for this library.
+-- Copyright (C) Dave Goel 2026--now. Apache-2.0.
 public import QuarticField.Finite
 public import Mathlib.Tactic.Basify
 public import Mathlib.Tactic.ENatToNat
 public import Std.Internal.Order.Automation
--- The original material retains its Apache-2.0 terms. Imports adapted for this library.
--- Copyright (C) Dave Goel 2026--now. Apache-2.0.
 
 @[expose] public section
 noncomputable section

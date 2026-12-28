@@ -3,9 +3,6 @@ module
 public import Ordered.Proofs.CylinderRotation
 public import Ordered.Proofs.CylinderRegion
 public import Ordered.Proofs.ProfileAssembly
-public import Ordered.Proofs.CylinderDominated
-public import Ordered.Proofs.CylinderStrong
-public import Ordered.Proofs.Singular
 
 /-! Section 19 on the physical cylinder. The row limits below refer
 to convergent differences, never individual values assigned to
@@ -108,7 +105,7 @@ def Limits.data (h : K.Limits F G) (N : NormalChart K.physical.pos) :
   hL83_half a := by
     simp_rw [half_zero]
     exact halfBound K.physical.pos a (show 2 ≤ (8/3:ℝ) by norm_num) (by norm_num)
-  h52_dom hη := annulus_bound K.physical.pos K.base hη
+  h52_dom hη := annulus_bound K.physical.pos K.base hη.le
   hfourth_excl_o1 := tendsto_const_nhds
   hfourth_limit := by simpa only [add_zero] using! h.fourth
   hchart_cutoffs := smoothChartEdgeCutoffs_cylNormalDist K.radius

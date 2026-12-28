@@ -1,6 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.Longitude
+public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 
 /-! Insert a bounded observable in the Gibbs integral at fixed ring count.
 The same summable majorant works with the observable norm as a factor. -/

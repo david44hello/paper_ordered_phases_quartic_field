@@ -1,5 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
+-- The original material retains its Apache-2.0 terms. Imports adapted for this library.
+-- Copyright (C) Dave Goel 2026--now. Apache-2.0.
 public import Mathlib.Algebra.Order.Floor.Extended
 public import Mathlib.Algebra.Order.Floor.Semifield
 public import Mathlib.Algebra.Order.Interval.Basic
@@ -47,8 +49,7 @@ public import Mathlib.Tactic.NormNum.Parity
 public import Mathlib.Tactic.NormNum.Prime
 public import Mathlib.Tactic.NormNum.RealSqrt
 public import Mathlib.Topology.Sheaves.Init
--- The original material retains its Apache-2.0 terms. Imports adapted for this library.
--- Copyright (C) Dave Goel 2026--now. Apache-2.0.
+
 @[expose] public section
 noncomputable section
 open MeasureTheory Filter Set

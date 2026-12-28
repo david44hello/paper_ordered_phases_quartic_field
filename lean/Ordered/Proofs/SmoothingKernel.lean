@@ -49,7 +49,6 @@ public import Mathlib.Tactic.NormNum.RealSqrt
 public import Mathlib.Topology.Sheaves.Init
 public import Std.Internal.Order.Automation
 
-
 @[expose] public section
 noncomputable section
 namespace Ordered.Smoothing

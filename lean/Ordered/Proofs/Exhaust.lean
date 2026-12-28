@@ -1,8 +1,8 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
-public import Mathlib.MeasureTheory.Constructions.Cylinders
 public import Ordered.Proofs.Interior
 public import Aesop.Main
+public import Mathlib.MeasureTheory.Constructions.Cylinders
 
 /-! The exhaustion argument in Section 26, in the sigma field of test smears. -/
 @[expose] public section

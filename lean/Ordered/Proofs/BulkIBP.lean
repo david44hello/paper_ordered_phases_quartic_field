@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
-public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 public import Ordered.Proofs.BulkGriffiths
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 
 /-! Exact integration by parts in one coordinate of the finite graph.
 The positive quartics give integrability of each polynomial term. -/

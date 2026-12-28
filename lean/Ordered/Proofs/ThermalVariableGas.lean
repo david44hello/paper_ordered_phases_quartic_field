@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.ThermalLong
 public import Ordered.Proofs.ThermalGas
-public import Ordered.Proofs.ThermalPrescription
 
 /-! Finite varying-pressure comparison with the physical product
 graph. Free constants and the high-mass family are constructed from

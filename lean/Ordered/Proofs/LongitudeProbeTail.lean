@@ -1,6 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.LongitudeProbeGap
+public import Mathlib.Topology.Separation.CompletelyRegular
 
 /-! Existence and uniform square error estimates for the smeared
 coordinates of the ring law. Each estimate is for a fixed test. -/

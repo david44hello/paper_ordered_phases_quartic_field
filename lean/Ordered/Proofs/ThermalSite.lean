@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.ThermalMirrorBound
-public import Ordered.Proofs.ThermalBoundary
 
 /-! Reflection through a plane containing both fixed endpoints. The
 mirror distance of a time t is twice its distance to the nearer plane.

@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.ScaleCoupled
-public import Ordered.Proofs.BulkProjective
 
 /-! Removing the scale in two approximations at once. Each path space
 carries a true law and a comparison law with specified marginal at q.

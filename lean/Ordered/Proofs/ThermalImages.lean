@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.ThermalVarying
 public import Mathlib.Algebra.Order.Star.Int
-public import Ordered.Proofs.FinitePartsHeat
 
 /-! Omitted images of the mass-one line kernel. We estimate finite
 subsets before taking series. The statement uses only a semigroup

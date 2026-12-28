@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
-public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 public import Ordered.Proofs.SkeletonBase
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 
 /-!
 # Schwinger-Dyson equation with the weighted diagonal source

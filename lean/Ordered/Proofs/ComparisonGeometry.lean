@@ -1,13 +1,13 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
+public import Ordered.Proofs.Interior
+public import Aesop.Main
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Algebra.Ring.Semireal.Basic
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.FieldTheory.IsRealClosed.Real
 public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 public import Std.Tactic.BVDecide.Normalize.Prop
-public import Ordered.Proofs.Interior
-public import Aesop.Main
 
 /-! Section 25. Euclidean balls, collar packing, and the lattice sup norm. -/
 

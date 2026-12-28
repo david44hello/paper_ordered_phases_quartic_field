@@ -1,8 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
-public import Mathlib.Probability.Distributions.Gaussian.Real
 public import Ordered.Proofs.TruePairStochastic
-public import Ordered.Proofs.TruePairMartingale
+public import Mathlib.Probability.Distributions.Gaussian.Real
 
 /-! Normal noise at the endpoint of the block. Only one-dimensional
 projections of the terminal law enter the estimate. -/

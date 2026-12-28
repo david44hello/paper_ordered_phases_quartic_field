@@ -3,7 +3,6 @@ module
 public import Ordered.Proofs.LongitudeJointInput
 public import Ordered.Proofs.Longitude
 public import Mathlib.Topology.Separation.CompletelyRegular
-public import Ordered.Proofs.LongitudeCutoff
 
 /-! Section 11. Change the deterministic time profile while keeping
 the common probability space, the joint fields and the line variances.

@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.TruePairMartingale
-public import Ordered.Proofs.TruePairFrozen
 
 /-! Frozen resolvents applied to a continuous driver, with integration
 over the varying resolvent parameter. -/

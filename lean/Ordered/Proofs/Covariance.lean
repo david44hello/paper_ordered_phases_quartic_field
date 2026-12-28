@@ -2,8 +2,6 @@
 module
 public import Ordered.Proofs.AcrossMasses
 public import Ordered.Proofs.Disintegrate
-public import Ordered.Proofs.AllMasses
-public import Ordered.Proofs.Transport
 
 /-! Section 2. A shared sequence of large masses suffices. The lower
 cutoff on enclosing tori may be different for each of those masses. -/

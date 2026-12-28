@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.TruePairOperators
 public import Ordered.Proofs.TruePairControl
-public import Ordered.Proofs.TruePairSmooth
 
 /-! Free noise traces without eigenvalue counting. Split C_a at scale
 1/u. The high-resolvent part has small product with C. On the remainder

@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.LongitudeWeightedLimit
-public import Ordered.Proofs.LongitudeWeighted
 
 /-! The absolute Fourier bound works uniformly in the observation
 time, including before taking the mesh limit. -/

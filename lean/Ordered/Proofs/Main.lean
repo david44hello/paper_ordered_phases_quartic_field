@@ -5,8 +5,8 @@ public import Ordered.Proofs.Approximation
 public import Ordered.Proofs.Predictions
 public import Ordered.Proofs.Smoothing
 
-/-! The finite-ball and infinite-volume deductions. All unfinished
-analytic arguments are explicit hypotheses, distinct from cited results. -/
+/-! The finite-ball and infinite-volume deductions. The analytic
+estimates are explicit hypotheses here, distinct from cited results. -/
 @[expose] public section
 noncomputable section
 open MeasureTheory QuarticField Filter Set

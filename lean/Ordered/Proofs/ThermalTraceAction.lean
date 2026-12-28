@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.ThermalDiscrete
-public import Ordered.Proofs.ThermalAction
 
 /-! Sections 4 and 8. The exact one-step transfer on a time-independent
 finite product graph, with Lebesgue volume at each site. -/

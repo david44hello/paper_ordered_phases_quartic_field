@@ -6,8 +6,6 @@ public import Ordered.Proofs.LineSource
 public import Mathlib.Tactic.Linter.HaveILetI
 public import Mathlib.Tactic.Monotonicity.Lemmas
 public import Mathlib.Topology.Sheaves.Presheaf
-public import Ordered.Proofs.RingModesData
-public import Ordered.Proofs.RingModesUnique
 
 /-! Compare the line subtraction on an actual latitude mesh to the
 periodic comparison mass, allowing the quartic to vary by latitude. -/

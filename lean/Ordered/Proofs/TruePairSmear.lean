@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.TruePairModel
-public import Ordered.Proofs.BulkDiagonal
 
 /-! Schur bound and pullback of linear tests to a common normed space.
 The field need only have the given Gibbs law, so an auxiliary independent

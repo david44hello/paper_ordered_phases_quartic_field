@@ -4,7 +4,6 @@ public import Ordered.Proofs.Main
 public import Ordered.Inputs.Comparison
 public import Ordered.Proofs.HighMass
 public import Ordered.Proofs.MeanReference
-public import Ordered.Proofs.Comparison
 
 /-! The finite reference comparison is deduced from the two lattice estimates
 of [G], including the removal of the cut and the passage to conditional laws. -/

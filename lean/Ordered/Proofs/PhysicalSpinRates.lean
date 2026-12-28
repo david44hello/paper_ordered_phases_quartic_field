@@ -1,9 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.PhysicalSpinCalculus
-public import Ordered.Proofs.PhysicalSpinLebowitz
-public import Ordered.Proofs.PhysicalSpinMonotone
-public import Ordered.Proofs.TruePairMean
 
 /-! Uniform control of the local mass derivatives. The pair in the
 majorants is the zero-field pair at the *starting* mass. -/

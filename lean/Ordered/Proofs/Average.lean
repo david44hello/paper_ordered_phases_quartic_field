@@ -1,11 +1,9 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
+public import Ordered.Model
 public import Mathlib.Analysis.Convex.KreinMilman
 public import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
-public import QuarticField.Coordinates
 public import Std.Tactic.BVDecide.Normalize.Prop
-public import Ordered.Model
-public import QuarticField.Convexity
 
 /-!
 # The two-endpoint convex hull argument of Section 3

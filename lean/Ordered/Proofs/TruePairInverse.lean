@@ -1,8 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.TruePairInput
-public import Ordered.Proofs.TruePairResolvent
-public import Ordered.Proofs.TruePairSignal
 
 /-! Construction and differentiation of the mass resolvent directly from
 the bonds and volumes. Negative parameters are clipped to zero. This is

@@ -1,11 +1,11 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
-public import Mathlib.Analysis.Calculus.Deriv.Prod
-public import Mathlib.Tactic.Linter.Style
 public import Ordered.Model
 public import Ordered.Proofs.Variation
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Tactic.Linter.Style
 
--- version 0.20 - Section 25, differentiate on the chart realization and lift to events.
+-- Section 25, differentiate on the chart realization and lift to events.
 @[expose] public section
 noncomputable section
 namespace Ordered.Lift

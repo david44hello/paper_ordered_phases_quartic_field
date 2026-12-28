@@ -5,7 +5,6 @@ public import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
 public import Mathlib.MeasureTheory.SpecificCodomains.Pi
 public import Mathlib.RingTheory.Coalgebra.IsFrobenius
 public import Mathlib.RingTheory.HopfAlgebra.Basic
-public import Ordered.Proofs.MeridianDensityPropagation
 
 /-! Section 22. Meridional positivity on actual finite lists of ring labels. -/
 @[expose] public section

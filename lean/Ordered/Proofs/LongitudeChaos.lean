@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.LongitudeBound
-public import Ordered.Proofs.LongitudeEnergy
 
 /-! Section 9. Identify the actual cutoff error as an element of the
 closed span of polynomials of degree at most four in a joint Gaussian

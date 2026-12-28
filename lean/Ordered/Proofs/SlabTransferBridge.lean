@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.SlabTransferBlocks
-public import Ordered.Proofs.SlabTransferEdge
 
 /-! Section 24. The disintegrated interval and its symmetries. -/
 @[expose] public section

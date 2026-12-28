@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.CylinderFlux
-public import Ordered.Proofs.FinitePartsMain
 
 /-! Apply Green's identity away from the pole and shrink the inner
 boundary. The pole coefficient and the remainder are both computed
@@ -123,7 +122,9 @@ structure Green (R : ℝ) where
         ∑' j : ℕ, (2 * (j:ℝ) + 1) / (1 + (j:ℝ) * (j+1) / R^2) ^ ((3:ℝ)/2)
   strong : ∀ p, Tendsto (fun p' => ∫ q, (C p' q - C p q)^2 ∂cylMeasure R) (𝓝 p) (𝓝 0)
   away : ∀ p y, p ≠ y → ContinuousAt (C p) y
-  exterior : ∀ (x : Sphere3 R) (p : Cyl R), p ≠ (0,x) → Nonempty (Exterior x p (C p))
+  source : ∀ (x : Sphere3 R) (p : Cyl R), p ≠ (0,x) →
+    UKernel R p.1 (x:E3) (p.2:E3) - C p (0,x) =
+      ∫ y, C p y * FError R y.1 (x:E3) (y.2:E3) ∂cylMeasure R
 
 def Green.kernel (g : Green R) (hR : 0 < R) : CylinderGreenKernel R where
   kernel := g.C
@@ -135,7 +136,7 @@ def Green.kernel (g : Green R) (hR : 0 < R) : CylinderGreenKernel R where
   row_l2_continuous := g.strong
   ukernel_sub_eq_resolvent_ferror x p hp := by
     rw [g.sym (0,x) p]
-    exact (g.exterior x p hp).some.identity hR (g.meas p) (g.sq p) (g.away p _ hp)
+    exact g.source x p hp
 
 end Ordered.FiniteParts.Flux
 end

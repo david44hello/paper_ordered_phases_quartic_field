@@ -2,8 +2,6 @@
 module
 public import Ordered.Proofs.TruePairHigh
 public import Ordered.Proofs.TruePairInverse
-public import Ordered.Proofs.TruePairDisplacement
-public import Ordered.Proofs.TruePairResolvent
 
 /-! Adapters for the weighted Laplacian convention of the thermal
 estimates. In particular the right hand side of the resolvent equation

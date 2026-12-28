@@ -1,8 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.TruePairMotion
-public import Ordered.Proofs.TruePairInput
-public import Ordered.Proofs.TruePairODE
 
 /-! High-mass sufficient conditions. At mass v = 1+τ the only
 interacting inputs are the high-mass pair bootstrap and the indicated

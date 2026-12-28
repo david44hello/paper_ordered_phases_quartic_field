@@ -1,7 +1,11 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.TruePairFlow
-public import QuarticField.Finite
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.Tactic.Basify
+public import Mathlib.Tactic.ENatToNat
+public import Mathlib.Tactic.Lemma
+public import Std.Internal.Order.Automation
 
 /-! A common directional derivative for first and second moments with
 a linear change in the field or the bare mass. -/

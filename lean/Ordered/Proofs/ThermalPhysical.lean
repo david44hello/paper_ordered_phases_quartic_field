@@ -3,7 +3,6 @@ module
 public import Ordered.Proofs.RingModes
 public import Ordered.Proofs.ThermalMesh
 public import Ordered.Proofs.RingModesLabels
-public import Ordered.Proofs.RingModesRealization
 
 /-! The physical version of the two-period passage at fixed ring count.
 One model determines both the radial modes and the site probes. The

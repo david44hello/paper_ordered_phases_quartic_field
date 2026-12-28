@@ -1,8 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.SlabTransferContinuity
-public import Ordered.Proofs.SlabTransferBlocks
-public import Ordered.Proofs.SlabTransferNetwork
 
 /-! Section 24. From endpoint rectangles to the full L² kernel formula. -/
 @[expose] public section

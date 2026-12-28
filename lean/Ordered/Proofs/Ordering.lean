@@ -3,8 +3,6 @@ module
 public import Ordered.Proofs.Block
 public import Ordered.Proofs.BlockLimits
 public import Ordered.Proofs.Witness
-public import Ordered.Proofs.Average
-public import Ordered.Proofs.Classification
 
 /-! The reductions of Sections 3 and 26. We may invoke the finite-ball
 estimate first and then use the extreme points of the full compact set. -/

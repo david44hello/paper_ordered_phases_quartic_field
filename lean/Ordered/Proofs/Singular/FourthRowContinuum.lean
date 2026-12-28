@@ -5,11 +5,38 @@ public import Ordered.Proofs.Singular.ShellIntegrals
 
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 
+
 @[expose] public section
 
 noncomputable section
 
 namespace Ordered.Singular
+
+/-!
+# Section 19 Continuum Fourth-Row Kernel Estimates, Spectral Row Bounds, and Exclusion Geometry
+
+This module proves the continuum operator, spectral, and 3D singular-integral theorems for the
+Section 19 fourth-row comparison (the paper):
+1. **Continuum `L^2` Cauchy–Schwarz and `L^2 ∩ L^∞ → L^s` (`2 ≤ s`) row interpolation** on any
+   measure space `(α, μ)`, discharging `‖F‖_s ≤ c_s` from `‖U‖_s ≤ c_s`, `‖F‖_2 + ‖U‖_2 ≤ 2 c_2`,
+   and `‖F - U‖_∞ ≤ c_0 R^{-2}` on noncompact spaces (`ℝ × S_R^2`).
+2. **1D Continuum `L^2(ℝ)` Green Kernel & Spectral Resolvent Increment `(19.1)`**:
+   * Exact `L^2(ℝ)` norm `∫_{ℝ} (e^{-ω |t|} / (2ω))^2 dt = 1 / (4 ω^3)`.
+   * Time-shift `L^2(ℝ)` increment `∫_{ℝ} (K_ω(t - τ) - K_ω(t))^2 dt ≤ ω^{-3} min(1, ω^2 τ^2)`.
+   * Full spherical-harmonic + time spectral `L^2` row-difference series bound `≤ C D` for `R ≥ 1`
+     and resulting continuum increment `|U - F - B_R(1)| ≤ C' R^{-2} √D`.
+3. **Continuum Fourth-Row Singular Integral Bounds**:
+   * Uniform-in-`η` integral bound `|∫_{D > η} (U^4 - F^4 - 4 B_R(1) F^3) dμ| ≤ C_{UF4} R^{-2}`
+     using local `√D U^3` integrability on `{D ≤ 1}` and `L^2` control on `{D > 1}`.
+   * Uniform-in-`η` `(q, ρ)` cylinder-to-Euclidean 3D comparison on `ℝ³`:
+     `|∫_{‖z‖ > η} G(‖z‖)^4 dz - ∫_{‖z‖ > η} w_R(z) G(‖z‖)^4 dz| ≤ (1 / (1024 π^3)) R^{-2}`,
+     plus cylinder dominance `∫_{0 < ‖z‖ ≤ 1} w_R(z) √‖z‖ G(‖z‖)^3 dz ≤ 1 / (8 π^2)`.
+4. **Scaled-Chart Exclusion Radius Expansion and `S^2` Antipodal Cancellation**:
+   * Exact polynomial proof of `s_η(ω) = η + (⟨x, ω⟩ / (2 R^2)) η^2 + O(η^3 / R^2)` from
+     `s / √(‖x + s • ω‖ / R) = η`.
+   * Full unit-sphere `volume.toSphere` integral bound `O_R(η)` for the radial fourth-row exclusion
+     discrepancy between `s > η` and `s > s_η(ω)`.
+-/
 
 open MeasureTheory Set Metric
 open scoped ENNReal
@@ -95,6 +122,10 @@ theorem add_rpow_le_two_rpow_mul_add {a b s : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
         · rw [h]
           linarith [Real.rpow_nonneg ha s]
 
+/-- **Continuum `L^2 ∩ L^∞ → L^s` (`s ≥ 2`) Row-Norm Deduction (the paper)**:
+on any (possibly infinite-volume) measure space `(α, μ)`, if `0 ≤ F`, `0 ≤ U`, `|F - U| ≤ M_sup`,
+`∫ F^2 ≤ c₂^2`, `∫ U^2 ≤ c₂^2`, and `∫ U^s ≤ U_s` (`s ≥ 2`), then `F^s` is integrable and
+`∫ F^s ≤ 2^s (U_s + 4 c₂^2 M_sup^{s - 2})`. -/
 theorem Lp_row_bound_from_L2_and_sup
     {α : Type*} [MeasurableSpace α] (μ : Measure α)
     {F U : α → ℝ} {s Msup c2 Us : ℝ}
@@ -181,6 +212,8 @@ theorem Lp_row_bound_from_L2_and_sup
 
 /-! ## 2. 1D Continuum `L^2(ℝ)` Green Kernel & Spectral Resolvent Increment `(19.1)` -/
 
+/-- Exact 1D Green kernel `K_ω(t) = e^{-ω |t|} / (2 ω)` of `ω^2 - ∂_t^2` on `ℝ`
+(the paper §11 and §19). -/
 def lineGreenKernel (ω t : ℝ) : ℝ :=
   Real.exp (-ω * |t|) / (2 * ω)
 
@@ -215,6 +248,8 @@ theorem integrable_and_integral_exp_mul_abs (a : ℝ) (ha : a < 0) :
   rw [← integral_congr_ae hae, integral_add hg_int hg_neg_int, integral_neg_eq_self, hg_val]
   ring
 
+/-- Exact `L^2(ℝ)` norm squared of `lineGreenKernel ω` (`ω > 0`):
+`∫_{ℝ} (e^{-ω |t|} / (2 ω))^2 dt = 1 / (4 ω^3)` (the paper §11). -/
 theorem integrable_and_integral_lineGreenKernel_sq {ω : ℝ} (hω : 0 < ω) :
     Integrable (fun t : ℝ => (lineGreenKernel ω t) ^ 2) (volume : Measure ℝ) ∧
       (∫ t : ℝ, (lineGreenKernel ω t) ^ 2) = 1 / (4 * ω ^ 3) := by
@@ -265,6 +300,9 @@ theorem abs_exp_neg_sub_le_mul_sum {u v : ℝ} (_hu : 0 ≤ u) (_hv : 0 ≤ v) :
   · rw [abs_sub_comm, abs_sub_comm u v, add_comm (Real.exp (-u))]
     exact aux v u hvu
 
+/-- **Time-Translation `L^2(ℝ)` Increment Bound (the paper §19)**:
+for `ω > 0` and any shift `τ ∈ ℝ`,
+`∫_{ℝ} (K_ω(t - τ) - K_ω(t))^2 dt ≤ ω^{-3} min(1, ω^2 τ^2)`. -/
 theorem lineGreenKernel_shift_L2_sq_bound {ω : ℝ} (hω : 0 < ω) (τ : ℝ) :
     Integrable (fun t : ℝ => (lineGreenKernel ω (t - τ) - lineGreenKernel ω t) ^ 2)
         (volume : Measure ℝ) ∧
@@ -377,6 +415,13 @@ theorem lineGreenKernel_shift_L2_sq_bound {ω : ℝ} (hω : 0 < ω) (τ : ℝ) :
   rw [mul_min_of_nonneg _ _ (by positivity : 0 ≤ ω⁻¹ ^ 3)]
   exact le_min hbound1 hbound2
 
+/-- **Combined Time + Spherical-Harmonic Continuum `L^2` Row-Difference Series Bound
+(the paper §19)**:
+given time separation `τ` and spherical chord/geodesic separation `ℓ` with `τ^2 + ℓ^2 ≤ D^2`
+(`D ≥ 0`, `R ≥ 1`), where each spherical harmonic eigenspace `j` contributes addition-theorem
+weight `(2j + 1) / (4π R^2)` and spherical evaluation squared relative difference
+`≤ c_sph min(1, j(j + 1) ℓ^2 / R^2)`, the total `L^2(ℝ × S_R^2)` squared row difference is at most
+`((2 + c_sph) / (2π)) (3 + √3) D`. -/
 theorem continuum_spectral_row_L2_diff_bound
     {R τ ℓ D cSph : ℝ} (hR : 1 ≤ R) (hD : 0 ≤ D) (hcSph : 0 ≤ cSph)
     (hsep : τ ^ 2 + ℓ ^ 2 ≤ D ^ 2)
@@ -504,10 +549,16 @@ def fourthRowUFConst (c0 c1 cB c2 I52 : ℝ) : ℝ :=
     4 * (c0 + cB) * (1 / (4 * Real.pi) + c0) * c2 ^ 2 +
     8 * c0 ^ 2 * c2 ^ 2
 
+/-- **Continuum Fourth-Row `U^4 - F^4 - 4 B_R(1) F^3` Integral Bound (the paper)**:
+on any measure space `(α, μ)` (e.g. `ℝ × S_R^2`) and any exclusion `S_η = {x | η < D x}` (`η > 0`),
+combining `Ordered.Curvature.fourth_row_difference_pointwise_bound` with `F ≤ (1 + 4π e c_0) U` on
+`{0 < D ≤ 1}`, `F^3 ≤ (1 / (4π) + c_0) F^2` on `{D > 1}`, `L^2` row bounds, and local `√D U^3`
+integrability yields `|∫_{D > η} (U^4 - F^4 - 4 B_R(1) F^3) dμ| ≤ fourthRowUFConst * R^{-2}`
+UNIFORMLY in `η > 0`. -/
 theorem continuum_fourth_row_UF_integral_bound
     {α : Type*} [MeasurableSpace α] (μ : Measure α)
     {D F : α → ℝ} {BR1 R η c0 c1 cB c2 I52 : ℝ}
-    (hR : 1 ≤ R) (hη : 0 < η)
+    (hR : 1 ≤ R) (hη : 0 ≤ η)
     (hc0 : 0 ≤ c0) (hc1 : 0 ≤ c1) (hcB : 0 ≤ cB) (_hc2 : 0 ≤ c2) (_hI52 : 0 ≤ I52)
     (hD_meas : Measurable D)
     (hF_meas : AEStronglyMeasurable F μ)
@@ -580,7 +631,7 @@ theorem continuum_fourth_row_UF_integral_bound
     ((hU_meas.pow 4).sub (hF_meas.pow 4)).sub ((hF_meas.pow 3).const_mul (4 * BR1))
   have hpt : ∀ x ∈ Sη, |(U x) ^ 4 - (F x) ^ 4 - 4 * BR1 * (F x) ^ 3| ≤ dom x := by
     intro x hx
-    have hDx_pos : 0 < D x := lt_trans hη hx
+    have hDx_pos : 0 < D x := hη.trans_lt hx
     have hpt0 := Ordered.Curvature.fourth_row_difference_pointwise_bound
       hR (hF_nn x hx) (hsup x hx) hBR (hnear x hx)
     dsimp [dom]
@@ -722,6 +773,8 @@ theorem continuum_fourth_row_UF_integral_bound
         dsimp [κ1, κ2]
         ring
 
+/-- Cylindrical `(q, ρ)` pullback weight on `ℝ³` (`q = z₀`, `ρ = √(z₁^2 + z₂^2)`, `D = ‖z‖`,
+the paper §11 and §19). -/
 def cylPullbackDensity (R : ℝ) (z : R3) : ℝ :=
   if Real.sqrt ((z 1) ^ 2 + (z 2) ^ 2) ≤ 2 * R then
     (Real.sqrt (1 + (z 0) ^ 2 / (4 * R ^ 2)))⁻¹
@@ -839,6 +892,10 @@ theorem cylPullback_sqrt_yukawaG_cube_bound_R3 (R : ℝ) {η : ℝ} (hη : 0 < �
         field_simp [hpi0]
         ring
 
+/-- **Continuum 3D `(q, ρ)` Fourth-Row Integral Comparison (the paper)**:
+for EVERY `R > 0` and EVERY `η > 0` (uniformly in `η`!), the Euclidean fourth-row integral of `G`
+on `{‖z‖ > η} ⊂ ℝ³` and the `(q, ρ)` cylinder-weighted integral of `U^4` on `{D > η}` differ by at
+most `(1 / (1024 π^3)) R^{-2}`. -/
 theorem q_rho_fourth_row_continuum_integral_bound_R3
     {R η : ℝ} (hR : 0 < R) (hη : 0 < η) :
     let Sη : Set R3 := {z : R3 | η < ‖z‖}
@@ -952,6 +1009,10 @@ theorem q_rho_fourth_row_continuum_integral_bound_R3
 
 /-! ## 4. Scaled-Chart Exclusion Radius Expansion and `S^2` Antipodal Cancellation -/
 
+/-- **Exact Exclusion Radius Expansion (the paper §19)**:
+for `‖x‖ = R` (`R ≥ 1`), `‖ω‖ = 1`, `0 < η ≤ R / 4`, and any `s ≥ 0` satisfying
+`s / √(‖x + s • ω‖ / R) = η`, one has `η / 2 ≤ s ≤ 2 η` and
+`|s - (η + (⟨x, ω⟩ / (2 R^2)) η^2)| ≤ (79 / R^2) η^3` uniformly in direction `ω`. -/
 theorem scaled_chart_exclusion_radius_expansion
     {x ω : R3} {R η s : ℝ}
     (hR : 1 ≤ R) (hη_pos : 0 < η) (hη_le : η ≤ R / 4) (hs_nn : 0 ≤ s)
@@ -1177,6 +1238,11 @@ theorem scaled_chart_exclusion_radius_expansion
               mul_le_mul_of_nonneg_right (by norm_num) (by positivity)
           _ = (79 / R ^ 2) * η ^ 3 := by ring
 
+/-- **Integrated Unit-Sphere Fourth-Row Exclusion Discrepancy Bound (the paper)**:
+integrating the radial fourth-row exclusion difference `∫_{η}^{s_η(ω)} (4π)^{-4} e^{-4s} s^{-2} ds`
+over `ω ∈ S^2 ⊂ ℝ³` under Mathlib's unit-sphere surface measure `volume.toSphere`, the odd-in-`ω`
+leading term `(⟨x, ω⟩ / (2 R^2)) η^2 φ(η)` cancels identically by `toSphere_neg_invariant_R3`, and
+the remainder is `O_R(η)` (specifically `≤ (1328 π (4π)^{-4} / R^2) η` for `0 < η ≤ min 1 (R / 4)`). -/
 theorem fourth_row_exclusion_discrepancy_toSphere_bound_R3
     (x : R3) {R η : ℝ} (hR : 1 ≤ R) (hη_pos : 0 < η) (hη1 : η ≤ 1) (hηR : η ≤ R / 4)
     (hx : ‖x‖ = R)

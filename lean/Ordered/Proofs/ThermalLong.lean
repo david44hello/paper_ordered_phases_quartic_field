@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.LineWalk
 public import Ordered.Proofs.ThermalPrescription
-public import Ordered.Proofs.TimeWalk
 
 /-! The varying-mass application on long circles. The spatial kernel
 uses site weights and the time density uses spacing ε. The two heat

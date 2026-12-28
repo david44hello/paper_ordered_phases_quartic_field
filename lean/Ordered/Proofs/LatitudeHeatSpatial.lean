@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.LatitudeHeatMatrix
 public import Ordered.Proofs.Thermal.ProductGraph
-public import Ordered.Proofs.LatitudeHeatNash
 
 /-!
 # The spatial heat bound of Section 6

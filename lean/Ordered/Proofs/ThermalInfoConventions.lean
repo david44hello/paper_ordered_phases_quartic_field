@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.ThermalInfoDSS
-public import Ordered.Proofs.ThermalInfoPin
 
 /-! The standard zero-diagonal ferromagnetic convention for
 Ding–Song–Sun suffices. Removing the diagonal from the symmetric interaction

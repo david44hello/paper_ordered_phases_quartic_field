@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.Comparison
-public import Ordered.Proofs.ComparisonCut
 
 /-! The two fixed-volume estimates from [G] used at the inner sphere. -/
 @[expose] public section

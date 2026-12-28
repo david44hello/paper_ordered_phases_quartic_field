@@ -18,7 +18,7 @@ public import Ordered.Proofs.Scale
 /-!
 # Physical assembly of the pressure comparison
 
-Use the cylinder Fourier representation and physical chart identities for the scalar bounds in Section 19.
+Use the derived vacuum limit to compare the physical grids in the chosen diagonal.
 
 ## Interfaces
 
@@ -48,14 +48,14 @@ Use the cylinder Fourier representation and physical chart identities for the sc
    `Grids` requires the §20 input estimates and the profile-independent
    free Gaussian metric change. The algebra of the actions, scalars and
    cancellation of that normalization is proved in `Ring.Conformal`.
-4. `Matching.scale` uses the §15 fixed-scale inputs on the two graph
+4. `Matching.scale` uses the common free heat and coefficient limits on the two graph
    families together for each profile, including the regional exterior
    residual. `Matching.rows` requires fixed-cutoff cell limits and small
    integrated tails for the four weighted scalar terms. The fourth-power
    term may be symmetrized before estimating the tail. `Law.transport`
    and `Matching.transport` derive the full limit.
 5. `Cubes` supplies the dyadic labels, half-spin partition identities,
-   torus row limits, fixed-scale matching for converging parameters,
+   torus row limits, free heat and coefficient limits for converging parameters,
    and equal-volume cells with centers converging almost everywhere.
    Radial integration, the reflected Jacobian and the Riemann sums follow.
 6. `Matching.separation` uses the cut spin marginal identities, site
@@ -85,7 +85,7 @@ variable {R lam mu b H : ℝ} {B : Budget} {L : Lattices lam mu}
 /-- One chosen diagonal supplies a Collars.Comparison. Its two pressure
 errors are the fixed-ring refinements. All four estimates involving
 the chart are derived from the two graph families. -/
-def assemble {hb : 0 < b} (J : Kernel R B)
+def assemble (T₀ : ScaleEvolution.Calculus) {hb : 0 < b} (J : Kernel R B)
     (ha : ∀ i, a i ∈ Icc (1:ℝ) 5) (hx : x ∈ Icc (1:ℝ) 5) (ht : Tendsto a atTop (𝓝 x))
     (Q : ∀ i, Refinements R lam (h i) (t i) (a i) (D i)) (m : ℕ → ℕ)
     (hf : Tendsto (fun i => (Q i).frozenError (m i)) atTop (𝓝 0))
@@ -115,13 +115,13 @@ def assemble {hb : 0 < b} (J : Kernel R B)
       rw [he i]
       rfl)
     chart i := (Y.C i).change (ramp R hb) (ha i)
-    transport := Y.transport hx
+    transport := Y.transport T₀ hx
     H := H
     side := hs
     comparable := hhi.trans (mul_le_mul_of_nonneg_right B.large hr.le)
     W := P.W hr hb ha
     mesh := P.step
-    homogeneous := P.uniform hs hr hb ha
+    homogeneous := P.uniform T₀ hs hr hb ha
     riemann := (P.sampling hr hb hlo ha hx ht).riemann _
     V := Y.V
     M := eighth Y.M Y.D
@@ -151,7 +151,7 @@ def Physical.kernel (A : Physical B L R b D h t) : Kernel R B :=
   A.cylinder.forBudget B A.calibrated
 
 /-- The exact uniform geometric premise used by §23. -/
-theorem comparisons (A : Physical B L R b D h t) :
+theorem comparisons (T₀ : ScaleEvolution.Calculus) (A : Physical B L R b D h t) :
     Comparisons R (2*b) (B.coef lam mu) L.flat D (fun n => line lam (h n) (t n)) := by
   obtain ⟨N,hlo,hhi⟩ := dyadic_side A.kernel.K.hR
   intro φ hφ a ha x hx ht
@@ -159,22 +159,22 @@ theorem comparisons (A : Physical B L R b D h t) :
   obtain ⟨m,hm,hm',hf,hp⟩ := diagonal (D := D ∘ φ) (h := h ∘ φ) (t := t ∘ φ)
     (a := a) Q (A.lower ∘ φ)
   obtain ⟨Z,P,he,⟨Y⟩⟩ := A.matching N hlo hhi φ hφ a ha x hx ht m hm hm'
-  exact ⟨assemble (D := D ∘ φ) (h := h ∘ φ) (t := t ∘ φ)
+  exact ⟨assemble T₀ (D := D ∘ φ) (h := h ∘ φ) (t := t ∘ φ)
     A.kernel ha hx ht Q m hf hp Z he hlo hhi P Y⟩
 
-theorem pr_change (A : Physical B L R b D h t) {M : ℝ}
+theorem pr_change (T₀ : ScaleEvolution.Calculus) (A : Physical B L R b D h t) {M : ℝ}
     (hm : ∀ y ∈ Icc (1:ℝ) 5, |L.flat.bulk y| ≤ M) :
     UpperLimit (fun i => (D i).change R) (comparisonCost L.flat (2*b) (B.coef lam mu) M * R^2) :=
-  Collars.pr_change A.kernel.K.hR B.pos hm (fun _ => line_cont _ _ _) (comparisons A)
+  Collars.pr_change A.kernel.K.hR B.pos hm (fun _ => line_cont _ _ _) (comparisons T₀ A)
 
 /-- The radius threshold and one area constant, independent of all
 diagonal choices. -/
-theorem uniform_pr_change {D : ℝ → ℕ → Traces} {h t : ℝ → ℕ → ℝ}
+theorem uniform_pr_change (T₀ : ScaleEvolution.Calculus) {D : ℝ → ℕ → Traces} {h t : ℝ → ℕ → ℝ}
     (A : ∀ᶠ R in atTop, Nonempty (Physical B L R b (D R) (h R) (t R))) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ R in atTop,
       UpperLimit (fun i => (D R i).change R) (C * R^2) :=
   Collars.eventually_pr_change L.flat D h t lam (2*b) (B.coef lam mu) B.pos
-    (A.mono fun _ hA => comparisons hA.some)
+    (A.mono fun _ hA => comparisons T₀ hA.some)
 
 /-- Explicit area constant for the standard width-b ramp. The width
 of its outer support in cylinder time is 2b. -/
@@ -183,18 +183,18 @@ def areaCost (B : Budget) (L : Lattices lam mu) (b M : ℝ) :=
 
 /-- Direct input to the existing convergent-test averaging argument.
 The thermal estimate is separate from this geometric charge. -/
-theorem geometric (A : Physical B L R b D h t) {M : ℝ}
+theorem geometric (T₀ : ScaleEvolution.Calculus) (A : Physical B L R b D h t) {M : ℝ}
     (hm : ∀ y ∈ Icc (1:ℝ) 5, |L.flat.bulk y| ≤ M)
     (φ : ℕ → ℕ) (hφ : StrictMono φ)
     (a : ℕ → ℝ) (ha : ∀ i, a i ∈ Icc (1:ℝ) 5)
     (x : ℝ) (hx : x ∈ Icc (1:ℝ) 5) (ht : Tendsto a atTop (𝓝 x)) :
     UpperLimit (fun i => Pressure.error R (D (φ i)) (line lam (h (φ i)) (t (φ i)))
       (bulk L.flat R) (a i)) (areaCost B L b M * R^2) :=
-  Collars.geometric A.kernel.K.hR B.pos hm ha hx ht ((comparisons A) φ hφ a ha x hx ht).some
+  Collars.geometric A.kernel.K.hR B.pos hm ha hx ht ((comparisons T₀ A) φ hφ a ha x hx ht).some
 
 /-- A single explicit coefficient works also before taking the average.
 The approximation threshold may still depend on R. -/
-theorem uniform_geometric (L : Lattices lam mu) (B : Budget) (b : ℝ) :
+theorem uniform_geometric (T₀ : ScaleEvolution.Calculus) (L : Lattices lam mu) (B : Budget) (b : ℝ) :
     ∃ M : ℝ, ∀ (R : ℝ) (D : ℕ → Traces) (h t : ℕ → ℝ), Physical B L R b D h t →
       ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, ∀ x ∈ Icc (1:ℝ) 5,
         Pressure.error R (D n) (line lam (h n) (t n)) (bulk L.flat R) x ≤
@@ -204,12 +204,12 @@ theorem uniform_geometric (L : Lattices lam mu) (B : Budget) (b : ℝ) :
   refine ⟨M,fun R D h t A ε he => ?_⟩
   exact uniform_of_converging_tests
     (F := fun n => Pressure.error R (D n) (line lam (h n) (t n)) (bulk L.flat R))
-    (geometric A (fun y hy => by simpa only [Real.norm_eq_abs] using hM y hy)) ε he
+    (geometric T₀ A (fun y hy => by simpa only [Real.norm_eq_abs] using hM y hy)) ε he
 
-theorem mass_lower (A : Physical B L R b D h t) {M : ℝ}
+theorem mass_lower (T₀ : ScaleEvolution.Calculus) (A : Physical B L R b D h t) {M : ℝ}
     (hm : ∀ y ∈ Icc (1:ℝ) 5, |L.flat.bulk y| ≤ M)
     {T δ : ℝ} (ht : ∀ᶠ n in atTop, (D n).ThermalBound (T*R^2)) (hδ : 0 < δ) :
     ∀ᶠ n in atTop, Real.exp (-((T + areaCost B L b M + δ) * R^2)) ≤ (D n).mass R :=
-  eventually_mass_lower (zero_lt_one.trans_le A.kernel.K.hR) D ht (pr_change A hm) hδ
+  eventually_mass_lower (zero_lt_one.trans_le A.kernel.K.hR) D ht (pr_change T₀ A hm) hδ
 
 end Ordered.Profile

@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.MeridianApproxMoments
-public import Ordered.Proofs.MeridianApproxRegression
 
 /-! Section 22. Finite Gaussian polynomial Wick expansion. -/
 @[expose] public section

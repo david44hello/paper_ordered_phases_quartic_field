@@ -4,7 +4,6 @@ public import Ordered.Proofs.Loss
 public import Ordered.Proofs.Optimize
 public import Ordered.Proofs.Dyadic
 public import Ordered.Model
-public import QuarticField.Consistency
 
 /-! The two different families of exterior sigma fields in Section 25.
 Within a partition the center is fixed. The budget across scales always

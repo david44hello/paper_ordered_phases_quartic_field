@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.MeridianApproxPolarization
-public import Ordered.Proofs.MeridianApproxPathData
 
 /-! Section 22. Coordinate readings of the positive and reflected halves. -/
 @[expose] public section

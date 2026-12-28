@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.MeridianApproxWindow
-public import Ordered.Proofs.MeridianApproxSmears
 
 /-! Section 22. Holomorphy of the repeated interval with unbounded polynomial insertions. -/
 @[expose] public section

@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.TransportReference
-public import Ordered.Proofs.Interior
 
 /-! Identify traces via one-sided recovery on reference charts. The trace
 coordinates in the two domains can use different dense test families.

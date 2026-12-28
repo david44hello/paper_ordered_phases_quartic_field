@@ -2,12 +2,11 @@
 module
 public import Ordered.Proofs.ProfileGeometry
 public import Ordered.Proofs.ProfileTransport
-public import Ordered.Proofs.CollarsLimit
 
 /-!
 # Using one cubic grid for dilation, reflections and sampling
 
-Sections 18 to 21 and 23 of the paper.
+The common vacuum limit on the torus now follows from free approximation data.
 -/
 
 @[expose] public section
@@ -136,7 +135,7 @@ def cubeGrid (L : Lattices lam mu) (hH : 0 < H) := (L.approximation H hH 1 one_p
 
 attribute [local instance] Torus.nz
 
-/-- The uniformity inputs are joint fixed-scale vacuum data for a
+/-- The uniformity inputs are common free mesh limits for a
 constant and a converging parameter, and convergence of four integrated
 row combinations. No pressure estimate for a varying test is required. -/
 structure Cubes (L : Lattices lam mu) (hH : 0 < H) where
@@ -170,14 +169,14 @@ theorem fixed_parameter {q : ℝ} (hq : q ∈ ratios) :
   ((L.approximation H hH 1 one_pos).limit q ((by norm_num : (0:ℝ)<1/5).trans_le hq.1)
     (fun _ => dFlat lam mu q/2) tendsto_const_nhds).comp P.refine
 
-theorem varying_parameter (φ : ℕ → ℕ) (hφ : StrictMono φ)
+theorem varying_parameter (T₀ : ScaleEvolution.Calculus) (φ : ℕ → ℕ) (hφ : StrictMono φ)
     (q : ℕ → ℝ) (hq : ∀ i, q i ∈ ratios) (a : ℝ) (ha : a ∈ ratios)
     (ht : Tendsto q atTop (𝓝 a)) :
     Tendsto (fun i => (P.D (φ i)).normalized lam mu (q i) (dFlat lam mu (q i)/2))
       atTop (𝓝 (L.P H a)) := by
   let X := fun i => Torus.constant (P.D (φ i)) (P.T (φ i)).prob mu P.hl (hq i)
   let Y := fun i => Torus.constant (P.D (φ i)) (P.T (φ i)).prob mu P.hl ha
-  obtain ⟨m,hm,hm'⟩ := (P.scale φ hφ q hq a ha ht).common_limit
+  obtain ⟨m,hm,hm'⟩ := (P.scale φ hφ q hq a ha ht).common_limit T₀
   have hc : Tendsto (fun i => (X i).common - (Y i).common) atTop (𝓝 0) := by
     simpa only [sub_self] using! hm.sub hm'
   have hu : Tendsto q atTop (𝓝[ratios] a) :=
@@ -209,12 +208,12 @@ theorem varying_parameter (φ : ℕ → ℕ) (hφ : StrictMono φ)
   unfold Dilation.normalized Dilation.large
   ring
 
-theorem uniform (h : 2 ≤ H) (hr : 0 < R) (hb : 0 < b) {a : ℕ → ℝ}
+theorem uniform (T₀ : ScaleEvolution.Calculus) (h : 2 ≤ H) (hr : 0 < R) (hb : 0 < b) {a : ℕ → ℝ}
     (ha : ∀ i, a i ∈ Icc (1:ℝ) 5) :
     TendstoUniformlyOn (fun i => (P.W hr hb ha i).pressure) (L.flat.P H) atTop ratios := by
   apply fixed_uniform h L.flat (P.W hr hb ha)
   intro φ hφ q hq y hy ht
-  exact (P.varying_parameter φ hφ q hq y hy ht).congr fun i =>
+  exact (P.varying_parameter T₀ φ hφ q hq y hy ht).congr fun i =>
     ((P.T (φ i)).homogeneous_eq hr hb (ha (φ i)) (P.cuts (φ i)) (q i)).symm
 
 theorem profile_limit (hr : 0 < R) (hb : 0 < b) {a : ℕ → ℝ}

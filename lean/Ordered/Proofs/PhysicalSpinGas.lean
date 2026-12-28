@@ -3,8 +3,6 @@ module
 public import Ordered.Proofs.ThermalAction
 public import Ordered.Proofs.TruePairLaplacian
 public import Ordered.Proofs.TruePairMotion
-public import Ordered.Proofs.TruePairMass
-public import Ordered.Proofs.TruePairSlope
 
 /-! Convert site-volume coefficients to the counting-measure convention
 of LatticeGibbs.Quartic. This identifies the whole pair in TimeAction.G

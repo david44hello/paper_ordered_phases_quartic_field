@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.SlabTimes
 public import Ordered.Proofs.SlabReadings
-public import Ordered.Proofs.Motion
 
 /-! Physical observations on the rising arc. The meridian and the
 latitude weights may depend on the placement and on the number of rings.

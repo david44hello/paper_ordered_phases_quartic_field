@@ -1,9 +1,9 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
-public import QuarticField.Fields
 -- The original material retains its Apache-2.0 terms. Imports adapted for this library.
 -- Copyright (C) Dave Goel 2026--now. Apache-2.0.
 -- Modified for eventwise conditional laws and chosen one-sided trace approximations.
+public import QuarticField.Fields
 
 @[expose] public section
 noncomputable section

@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.ProfileRingFrozen
-public import Ordered.Proofs.ThermalProfile
 
 /-! The local prescription only samples the closed period. A continuous
 extension with the same bounds suffices. We match the physical residual

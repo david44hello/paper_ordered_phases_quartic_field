@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.ThermalWindow
-public import Ordered.Proofs.ThermalGas
 
 /-! Uniform constants for the finite thermal problem. The only mass
 allowance is a bound on the residual profile plus the explicit cost of

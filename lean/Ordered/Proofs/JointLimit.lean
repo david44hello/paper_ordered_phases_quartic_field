@@ -4,7 +4,6 @@ public import Ordered.Proofs.MeshEnergy
 public import Ordered.Proofs.Truncation
 public import Ordered.Proofs.Tight
 public import Ordered.Proofs.Average
-public import Ordered.Proofs.ReferenceTilt
 
 /-! Joint compactness at base mass zero. Only countable records are used
 for weak convergence. The limiting field is decoded after the change of mass. -/

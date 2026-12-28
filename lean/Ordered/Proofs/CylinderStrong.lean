@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.CylinderResolution
-public import Ordered.Proofs.CylinderControl
 
 /-! Strong continuity and the Hölder remainder for the diagonal
 subtraction in Section 19. -/
@@ -53,7 +52,8 @@ def physical : Homogeneous R where
   harmonics p := (K.norm p).2.le
   strong := K.strong
   away := K.away
-  exterior := K.exterior
+  source x p hp := Cap.identity (zero_lt_one.trans_le K.radius) hp (K.inverse p)
+    (K.meas p) (K.norm p).1 (K.away p _ hp)
   radius := K.radius
   stationary := K.stationary
   positive := K.positive

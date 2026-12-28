@@ -3,7 +3,6 @@ module
 public import Ordered.Proofs.RingModesNormalization
 public import Mathlib.Tactic.Monotonicity.Lemmas
 public import Mathlib.Topology.Sheaves.Presheaf
-public import Ordered.Proofs.ThermalAction
 
 /-!
 # Finite free law and bare-action identity

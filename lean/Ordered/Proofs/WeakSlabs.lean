@@ -1,9 +1,9 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
-public import Mathlib.MeasureTheory.Function.FactorsThrough
 public import Ordered.Proofs.Approximation
 public import Ordered.Proofs.ComparisonCylinders
 public import Ordered.Proofs.SlabGeometry
+public import Mathlib.MeasureTheory.Function.FactorsThrough
 
 /-! Section 24, weak convergence on the observation annulus.
 

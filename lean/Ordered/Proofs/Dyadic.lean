@@ -52,7 +52,7 @@ public import Std.Internal.Order.Automation
 /-!
 # Dyadic summation for quantitative translation stability
 
-Section 25 of `the paper` bounds the squared derivative by a constant times
+Section 25 of the paper bounds the squared derivative by a constant times
 `J R - J (4 * R)` at each admissible dyadic radius. Consecutive powers of two
 turn this into a two-step difference. Only the first two values of `J` need
 upper bounds and only the last two need lower bounds.

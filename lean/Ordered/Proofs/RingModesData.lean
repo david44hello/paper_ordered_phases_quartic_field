@@ -3,8 +3,6 @@ module
 public import Ordered.Proofs.RingModesUnique
 public import Ordered.Proofs.RingModesSubtractions
 public import Ordered.Proofs.ThermalLoop
-public import Ordered.Proofs.Longitude
-public import Ordered.Proofs.ThermalSpatial
 
 /-!
 # Common longitude and thermal data on one ring family

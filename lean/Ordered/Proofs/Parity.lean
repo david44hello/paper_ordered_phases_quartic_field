@@ -1,13 +1,13 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
+public import QuarticField.Finite
+public import Ordered.Proofs.Marks
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import Mathlib.Tactic.Basify
 public import Mathlib.Tactic.ENatToNat
 public import Mathlib.Tactic.Lemma
 public import Std.Tactic.BVDecide.Normalize.BitVec
 public import Std.Tactic.BVDecide.Normalize.Prop
-public import QuarticField.Finite
-public import Ordered.Proofs.Marks
 
 @[expose] public section
 noncomputable section

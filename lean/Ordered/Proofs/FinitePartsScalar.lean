@@ -103,11 +103,11 @@ def FError (R τ : ℝ) (x y : E3) : ℝ :=
   let cosγ := inner ℝ x y / R ^ 2
   (1 - AFactor R τ cosγ - (1 + D) / (4 * R ^ 2)) * UKernel R τ x y
 
-/-- Proposed continuum residual mass `d_R(a)` from Section 10 of `the paper`. -/
+/-- Proposed continuum residual mass `d_R(a)` from Section 10 of the paper. -/
 def residualMass (R μ lam : ℝ) (B_R J_R : ℝ → ℝ) (a : ℝ) : ℝ :=
   1 / (4 * R ^ 2) - 1 + a ^ 2 * (1 + μ) - 12 * lam * a * B_R a + 96 * lam ^ 2 * a ^ 2 * J_R a
 
-/-- Infinite-volume limiting residual mass `d_∞(a)` from Sections 10 and 16 of `the paper`. -/
+/-- Infinite-volume limiting residual mass `d_∞(a)` from Sections 10 and 16 of the paper. -/
 def limitingResidualMass (μ lam a : ℝ) : ℝ :=
   -1 + a ^ 2 * (1 + μ) - (3 * lam / Real.pi) * a * (1 - a) -
     (6 * lam ^ 2 / Real.pi ^ 2) * a ^ 2 * Real.log a
@@ -200,7 +200,7 @@ theorem abs_time_le_cylDist {R : ℝ} (hR : 0 < R) (τ : ℝ) (x y : E3) :
   apply Real.sqrt_le_sqrt
   linarith [sq_add_norm_sub_sq_le_cylDistSq hR τ x y, sq_nonneg ‖x - y‖]
 
-/-- Curvature bound `|1 - A| ≤ D^2 / (4 R^2)` from Section 10 of `the paper`. -/
+/-- Curvature bound `|1 - A| ≤ D^2 / (4 R^2)` from Section 10 of the paper. -/
 theorem abs_one_sub_AFactor_le {R τ cosγ : ℝ} (hR : R ≠ 0) (_hc1 : -1 ≤ cosγ) (hc2 : cosγ ≤ 1) :
     |1 - AFactor R τ cosγ| ≤ 2 * R ^ 2 * (Real.cosh (τ / R) - cosγ) / (4 * R ^ 2) := by
   have hcosh : 1 ≤ Real.cosh (τ / R) := Real.one_le_cosh _

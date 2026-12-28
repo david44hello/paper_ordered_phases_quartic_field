@@ -1,8 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.TruePairMean
-public import Ordered.Proofs.TruePairFKG
-public import Ordered.Proofs.TruePairSlope
 
 /-! Interpolate the mean. Integrating the square of the maximum gives
 a single smooth upper envelope. Its reciprocal has derivative at least

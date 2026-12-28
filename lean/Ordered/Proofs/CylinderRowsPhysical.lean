@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.CylinderControl
 public import Ordered.Proofs.CylinderDominated
-public import Ordered.Proofs.Singular.FourthRowContinuum
 
 /-! The L² and L^(8/3) estimates on the physical cylinder. Both
 the full-rate and half-rate rows are bounded by constants independent

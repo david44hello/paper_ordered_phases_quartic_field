@@ -5,7 +5,6 @@ public import Ordered.Proofs.ScaleEvolution
 public import Ordered.Proofs.ScaleRegular
 public import Aesop.Main
 public import Mathlib.MeasureTheory.Integral.Layercake
-public import Ordered.Proofs.ScaleWick
 
 /-!
 # Stopping the cubic scale process and subtracting the vacuum terms
@@ -17,16 +16,16 @@ The scale parameter is real. All probability bounds are uniform once the constan
 in the displayed moment and drift inequalities are uniform. No SDE existence or
 graph estimates are implicit in the path notation.
 
-## Scope and open inputs
+## Scope and inputs
 
 * §12. See `Graph.Rfield_eq` for the translated second polynomial,
   `Diffusion.triangular` and `Diffusion.third_integral` for the evolution,
-  and `Diffusion.zero_field` for its value at zero. Instantiation still
+  and `Diffusion.zero_field` for its value at zero. Instantiation
   requires Hermite orthogonality and the Gaussian diagram formula, a
   test algebra with the diffusion product rule, harmonicity of the three
   averaged exponential coefficients, and Gaussian propagation with the
   indicated terminal values and integrability. The heat and gradient
-  estimates preceding the stopped-region bounds remain open.
+  estimates preceding the stopped-region bounds are hypotheses here.
 * §13. `stopped_comparison` uses `BlockMoment` for the true process and
   trial noise, decreasing scale norms, the stopped SDE in `TrialPath`,
   and the pointwise generator error. Deriving the moments from the pair

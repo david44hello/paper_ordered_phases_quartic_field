@@ -3,7 +3,6 @@ module
 public import QuarticField.Convexity
 public import Ordered.Proofs.SurfaceInputs
 public import Ordered.Proofs.SurfaceEntropy
-public import Ordered.Proofs.Main
 
 /-! Section 3, Lemma 3.2.
 

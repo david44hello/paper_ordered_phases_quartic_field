@@ -1,14 +1,12 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.ProfileCurvature
-public import Ordered.Proofs.Scale
-public import Ordered.Proofs.CollarsTilt
-public import Ordered.Proofs.Curvature
+public import Ordered.Proofs.ScalePressureGrids
 
 /-!
 # Finite Wick laws and a common limit on both graph families
 
-Sections 18 to 21 and 23 of the paper.
+Compare pressures through the physical free grids and derive every fixed-scale term.
 -/
 
 @[expose] public section
@@ -89,44 +87,82 @@ theorem common_eq : D.common =
     Scale.Graph.A₂,Scale.Graph.A₃,Scale.Graph.a₂,Scale.Graph.a₃,Scale.pair,Scale.triple,
     Scale.triangle, commonSubtractedLogIntegral,commonA2,commonA3,mul_assoc]
 
-/-- Use one filter for both families. A neighborhood imposes a common
-lower bound on mesh index and makes no choice of family. -/
-def joint : Filter (ℕ × Bool) := Filter.comap Prod.fst atTop
+/-- The physical graph and the free law are in the existing finite coordinates.
+The reference kernel, quartic and residual in graph include both vertices
+of the residual correction, even outside the support of a profile change. -/
+structure OnMesh {X : Type} [MeasurableSpace X] (ν : Measure X) (d a b : ℝ) where
+  data : ScaleEvolution.Physical.Data (Fin D.n) d a b
+  cells : Charts.Cells ν data.G
+  reference : D.graph = data.graph
+  gaussian : D.G.μ = (data.concrete (le_refl (1:ℝ))).M.normal
+    ((data.concrete (le_refl (1:ℝ))).M.r 0)
 
-theorem branch (s : Bool) : Tendsto (fun i : ℕ => (i,s)) atTop joint :=
-  tendsto_comap_iff.mpr tendsto_id
+namespace OnMesh
+variable {D} {X : Type} [MeasurableSpace X] {ν : Measure X} [IsFiniteMeasure ν]
+    {d a b : ℝ} (H : D.OnMesh ν d a b)
 
-instance : joint.NeBot := (branch false).neBot
+def grid : ScaleEvolution.Grid ν d a b := ⟨Fin D.n,H.data,H.cells⟩
 
-instance : joint.IsCountablyGenerated := by unfold joint; infer_instance
+omit [IsFiniteMeasure ν] in
+theorem raw_eq : D.raw = (H.data.concrete (le_refl (1:ℝ))).fullLog := by
+  unfold raw Collars.Grid.F Collars.Grid.Z ScaleEvolution.Concrete.fullLog
+  rw [H.gaussian]
+  refine congrArg Real.log (integral_congr_ae (ae_of_all _ fun x => ?_))
+  unfold Collars.Grid.weightFn
+  rw [Collars.Grid.action_eq]
+  change Real.exp (-(D.graph.U (fun i z => z i) x + D.graph.W (fun i z => z i) x)) = _
+  rw [H.reference]
+  rfl
 
-def interlace (X Y : ℕ → Law) (i : ℕ × Bool) := if i.2 then Y i.1 else X i.1
+omit [IsFiniteMeasure ν] in
+theorem common_eq : D.common = H.grid.subtracted := by
+  change D.raw - 12 * D.graph.A₂ + 288 * D.graph.A₃ = _
+  rw [H.raw_eq,H.reference]
+  rfl
 
-/-- A conditional form of the fixed-scale inputs of §15. In particular
-the large-scale limiting potentials and finite diagram limits are common
-across both families. No full log integral limits are assumed. -/
-def Matched (X Y : ℕ → Law) : Prop :=
-  let Z := interlace X Y
-  ∃ (Ω : Type) (_ : MeasurableSpace Ω) (μ : Measure Ω) (_ : IsProbabilityMeasure μ)
-    (m n c d : ℝ), 0 ≤ m ∧ 0 ≤ n ∧ 0 ≤ c ∧ 0 ≤ d ∧
-      ∀ᶠ q in atTop, Nonempty (Scale.FixedScale joint μ (fun i => Fin (Z i).n)
-        (fun i => (Z i).raw) (fun i => (Z i).graph.A₂) (fun i => (Z i).graph.A₃) q m n c d)
+end OnMesh
 
-theorem Matched.common_limit {X Y : ℕ → Law} (h : Matched X Y) :
+/-- Free approximation data. No scale process, pressure or diagram
+convergence is required in this input. -/
+structure Alignment (X Y : ℕ → Law) where
+  space : Type
+  [meas : MeasurableSpace space]
+  ν : Measure space
+  [finite : IsFiniteMeasure ν]
+  d : ℝ
+  a : ℝ
+  b : ℝ
+  first : ∀ n, (X n).OnMesh ν d a b
+  second : ∀ n, (Y n).OnMesh ν d a b
+  P : ℝ → space × space → ℝ
+  lam : space → ℝ
+  m : space → ℝ
+  measurable_k : Measurable lam
+  measurable_m : Measurable m
+  left : ScaleEvolution.Grid.Free (fun n => (first n).grid) P lam m
+  right : ScaleEvolution.Grid.Free (fun n => (second n).grid) P lam m
+
+attribute [instance] Alignment.meas Alignment.finite
+
+def Matched (X Y : ℕ → Law) := Nonempty (Alignment X Y)
+
+theorem Matched.common_limit {X Y : ℕ → Law} (h : Matched X Y) (T : ScaleEvolution.Calculus) :
     ∃ b : ℝ, Tendsto (fun i => (X i).common) atTop (𝓝 b) ∧
       Tendsto (fun i => (Y i).common) atTop (𝓝 b) := by
-  obtain ⟨Ω,_,μ,_,m,n,c,d,hm,hn,hc,hd,hq⟩ := h
-  obtain ⟨b,hb⟩ := Scale.subtracted_limit hm hn hc hd hq
-  exact ⟨b,hb.comp (branch false), hb.comp (branch true)⟩
+  obtain ⟨A⟩ := h
+  obtain ⟨z,hx,hy⟩ := ScaleEvolution.Grid.common_pressure A.left A.right
+    A.measurable_k A.measurable_m T
+  exact ⟨z,hx.congr' (Eventually.of_forall fun n => (A.first n).common_eq.symm),
+    hy.congr' (Eventually.of_forall fun n => (A.second n).common_eq.symm)⟩
 
-theorem transport {X Y : ℕ → Bool → Law} {s : ℝ}
+theorem transport (T : ScaleEvolution.Calculus) {X Y : ℕ → Bool → Law} {s : ℝ}
     (h : ∀ b, Matched (fun i => X i b) (fun i => Y i b))
     (hs : Tendsto (fun i => ((X i true).shift - (X i false).shift) -
       ((Y i true).shift - (Y i false).shift)) atTop (𝓝 s)) :
     Tendsto (fun i => ((X i true).localLog - (X i false).localLog) -
       ((Y i true).localLog - (Y i false).localLog)) atTop (𝓝 s) := by
-  obtain ⟨b,hb,hb'⟩ := (h false).common_limit
-  obtain ⟨a,ha,ha'⟩ := (h true).common_limit
+  obtain ⟨b,hb,hb'⟩ := (h false).common_limit T
+  obtain ⟨a,ha,ha'⟩ := (h true).common_limit T
   exact transport_of_pressure_differences_limit
     (fun i v => (X i v).localLog) (fun i v => (Y i v).localLog)
     (fun i v => (X i v).common) (fun i v => (Y i v).common)

@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.TruePairGaussian
-public import Ordered.Proofs.TruePairStochastic
 
 /-! Section 13. The common probability space can support both the Gibbs
 sample and the Brownian motion. Independence is not needed for this bound. -/

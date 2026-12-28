@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.LatitudeHeatDisplacement
-public import Ordered.Proofs.LatitudeHeatCircle
 
 /-!
 # The actual product Laplacian and product heat flow

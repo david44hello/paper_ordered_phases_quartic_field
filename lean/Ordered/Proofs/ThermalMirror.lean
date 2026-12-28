@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.ThermalReverse
-public import Ordered.Proofs.ThermalFaces
 
 /-! Reflection positivity for unbounded site-linear functions on an
 even periodic graph. A predictor on the two fixed end planes is left

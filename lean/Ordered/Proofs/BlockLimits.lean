@@ -1,10 +1,9 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
-public import Mathlib.Algebra.Ring.Semireal.Basic
-public import Mathlib.FieldTheory.IsRealClosed.Real
 public import Ordered.Proofs.Classification
 public import Ordered.Proofs.Average
-public import QuarticField.Statements
+public import Mathlib.Algebra.Ring.Semireal.Basic
+public import Mathlib.FieldTheory.IsRealClosed.Real
 
 /-! From separated block identities to the two ordered phases.
 Only one block needs a mean-square limit. A translation of that block

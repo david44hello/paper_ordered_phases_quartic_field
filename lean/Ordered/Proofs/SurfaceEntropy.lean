@@ -1,9 +1,9 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
-public import Mathlib.InformationTheory.KullbackLeibler.Basic
 public import QuarticField.Fields
 public import Ordered.Proofs.SurfaceMesh
 public import Ordered.Proofs.Main
+public import Mathlib.InformationTheory.KullbackLeibler.Basic
 
 /-! Returning from the translated chart and bounding genuine KL divergence
 between probability measures, including finiteness. -/

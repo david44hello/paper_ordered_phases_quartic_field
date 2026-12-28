@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.ThermalInfoDerivative
-public import Ordered.Proofs.ThermalTraceStrips
 
 /-! Separate the endpoint-only factors from the strip integral.
 The zero-boundary weight keeps the quadratic parts of both boundary bonds. -/

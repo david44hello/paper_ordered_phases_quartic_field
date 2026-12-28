@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.ThermalObservation
-public import Ordered.Proofs.Thermal.MassInterpolation
 
 /-! Section 8. A positive-field interpolation is used for comparison
 only. The thermal trace itself still concerns the zero-field integrals. -/

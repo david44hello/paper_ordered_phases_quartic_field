@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.LineOperatorProduct
-public import Ordered.Proofs.LineOperatorGaussian
 
 /-! Section 22. Explicit oscillator correlations for an enumeration of
 the real harmonic coordinates at fixed ring count. -/

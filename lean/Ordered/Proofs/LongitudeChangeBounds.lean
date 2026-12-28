@@ -1,9 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.LongitudeChange
-public import Ordered.Proofs.LongitudeBoundCross
-public import Ordered.Proofs.LongitudeBoundRows
-public import Ordered.Proofs.LongitudeImages
 
 /-! The covariance estimate and the image tail are unchanged by
 a varying coefficient. Only a single upper coefficient bound enters

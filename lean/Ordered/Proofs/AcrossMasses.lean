@@ -2,8 +2,6 @@
 module
 public import Ordered.Proofs.AllMasses
 public import Ordered.Proofs.Transport
-public import Ordered.Proofs.ReferenceTilt
-public import Ordered.Proofs.TransportTilt
 
 /-! Section 2. The input trace maps at different masses are allowed to
 use different determining coordinates. Factor each high-mass reading

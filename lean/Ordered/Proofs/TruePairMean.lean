@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.TruePairTilt
-public import Ordered.Proofs.TruePairMass
 
 /-! The differential inequality for the mean under a uniform mass
 decrement. Derive the third-cumulant sign by differentiating the

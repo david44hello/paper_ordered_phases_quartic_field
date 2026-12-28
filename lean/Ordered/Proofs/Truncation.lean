@@ -1,5 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
+-- Adapted from QuarticField.WeakMoment and QuarticField.WeakTilt.
+-- Copyright (C) Dave Goel 2026--now. Apache-2.0.
 public import Mathlib.Algebra.Order.Floor.Extended
 public import Mathlib.Algebra.Order.Floor.Semifield
 public import Mathlib.Algebra.Order.Interval.Basic
@@ -45,8 +47,6 @@ public import Mathlib.Tactic.NormNum.Parity
 public import Mathlib.Tactic.NormNum.Prime
 public import Mathlib.Tactic.NormNum.RealSqrt
 public import Mathlib.Topology.Sheaves.Init
--- Adapted from QuarticField.WeakMoment and QuarticField.WeakTilt.
--- Copyright (C) Dave Goel 2026--now. Apache-2.0.
 
 /-! Weak convergence after multiplication by an unbounded, nonnegative
 weight on the joint space. A common second moment suffices. -/

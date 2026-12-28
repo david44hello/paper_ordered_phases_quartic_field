@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.CylinderSwap
-public import Ordered.Proofs.CylinderRowsPhysical
 
 /-! Section 19. Positive cutoffs keep all triangle factors bounded.
 Two square-integrable incident rows suffice for integrability on the

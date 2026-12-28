@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.MeridianApproxGap
 public import Ordered.Proofs.LineOperator
-public import Ordered.Proofs.MeridianApproxGaussian
 
 /-! Section 22. Gaussian slice and finite step data. -/
 @[expose] public section

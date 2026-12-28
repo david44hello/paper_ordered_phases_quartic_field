@@ -1,9 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.ProfileRing
-public import Ordered.Proofs.CollarsChart
-public import Ordered.Proofs.CollarsDilation
-public import Ordered.Proofs.ProfileLaw
 
 /-!
 # A common masked test and the fixed bare exterior

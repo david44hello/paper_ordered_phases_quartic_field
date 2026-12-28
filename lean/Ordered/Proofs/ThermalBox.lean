@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.ThermalExpansion
 public import Ordered.Proofs.ThermalCubicSum
-public import Ordered.Proofs.ThermalTorus
 
 /-! The finite graph used to compare two rectangular pressures in
 Section 21. The target mass only has to lie within a fixed distance

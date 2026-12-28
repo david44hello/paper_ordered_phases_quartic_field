@@ -3,8 +3,6 @@ module
 public import Ordered.Proofs.Reading
 public import Ordered.Proofs.Kernel
 public import Ordered.Proofs.Quantitative
-public import Ordered.Proofs.Classification
-public import Ordered.Proofs.SlabGeometry
 
 /-! Derive the common before-and-after versions on the slab. This uses
 isometry invariance only of the greatest state, and transfers one equality

@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.SkeletonMoments
-public import Ordered.Proofs.Parity
 
 /-!
 # Deleting ferromagnetic bonds decreases the zero-field pair

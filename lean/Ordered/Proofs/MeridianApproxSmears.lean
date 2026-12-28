@@ -1,8 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.MeridianApproxQuadrature
-public import Ordered.Proofs.MeridianApproxMesh
-public import Ordered.Proofs.MeridianApproxTensor
 
 /-! Section 22. Smoothed finite Wick forms from cross covariance on the open half. -/
 @[expose] public section

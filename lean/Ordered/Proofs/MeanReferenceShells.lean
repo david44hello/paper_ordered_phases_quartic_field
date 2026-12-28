@@ -1,8 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
-public import Mathlib.Algebra.Order.Star.Int
 public import Ordered.Proofs.Mean
-public import QuarticField.Fields
+public import Mathlib.Algebra.Order.Star.Int
 
 @[expose] public section
 noncomputable section

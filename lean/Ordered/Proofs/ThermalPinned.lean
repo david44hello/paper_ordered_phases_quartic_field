@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.ThermalFaces
 public import Ordered.Proofs.ThermalDiscrete
-public import Ordered.Proofs.SkeletonEmbedding
 
 /-! At fixed latitude and longitude counts the high-mass comparison
 requires no choice of auxiliary pair functions. We use the Gibbs

@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.TruePairFKG
-public import Ordered.Proofs.TruePairComparison
 
 /-! Monotonicity of the connected pair with the external field.
 Use two copies at field -H and two at opposite fields h and -h.

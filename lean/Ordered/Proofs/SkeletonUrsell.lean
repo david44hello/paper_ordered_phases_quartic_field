@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.SkeletonComparison
-public import Ordered.Proofs.SkeletonFourth
 
 /-!
 # Lebowitz and the first skeleton inequality by mass comparison

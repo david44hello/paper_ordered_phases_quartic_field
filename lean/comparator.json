@@ -3,9 +3,9 @@
   "solution_module": "RegistrySolution",
   "definition_names": [],
   "theorem_names": [
-    "Ordered.classification_of_cylinder",
+    "Ordered.classification_of_inputs",
     "Ordered.invariant_states",
-    "Ordered.finite_ball_of_cylinder"
+    "Ordered.finite_ball_of_inputs"
   ],
   "permitted_axioms": [
     "propext",

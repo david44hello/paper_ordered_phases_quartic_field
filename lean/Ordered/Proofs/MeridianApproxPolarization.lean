@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.MeridianApproxPathData
-public import Ordered.Proofs.MeridianApproxExpansion
 
 /-! Section 22. Polarization of finite real smear polynomials. -/
 @[expose] public section

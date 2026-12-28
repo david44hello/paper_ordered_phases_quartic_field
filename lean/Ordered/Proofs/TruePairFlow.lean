@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.TruePairMass
 public import Ordered.Proofs.TruePairSmear
-public import Ordered.Proofs.TruePairSlope
 
 /-! A direct zero-field alternative to the Gaussian-observation step.
 Use the positive-field endpoint only to bound susceptibility. Then

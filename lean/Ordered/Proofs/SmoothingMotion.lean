@@ -1,12 +1,12 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
+public import Ordered.Model
+public import Ordered.Proofs.SmoothingKernel
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 public import Mathlib.Analysis.Calculus.BumpFunction.Normed
 public import Mathlib.RingTheory.RegularLocalRing.Defs
 public import Mathlib.RingTheory.SimpleRing.Principal
-public import Ordered.Model
-public import Ordered.Proofs.SmoothingKernel
 
 @[expose] public section
 noncomputable section

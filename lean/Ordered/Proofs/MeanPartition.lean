@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
-public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
 public import Ordered.Proofs.MeanLaw
+public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
 
 @[expose] public section
 noncomputable section

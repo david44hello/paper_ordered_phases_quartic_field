@@ -5,7 +5,6 @@ public import Ordered.Proofs.LineOperatorStationary
 public import Ordered.Proofs.LineOperatorSewing
 public import Ordered.Proofs.LineOperatorStrong
 public import Ordered.Proofs.LineOperatorMarkov
-public import Ordered.Proofs.LineOperatorTrace
 
 /-! Section 22. Positive line kernels at fixed rings.
 

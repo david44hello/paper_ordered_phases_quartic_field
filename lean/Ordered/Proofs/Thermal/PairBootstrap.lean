@@ -3,6 +3,7 @@ module
 public import Ordered.Proofs.Thermal.Foundations
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Std.Tactic.BVDecide.Normalize.Prop
+
 @[expose] public section
 noncomputable section
 namespace Ordered.Thermal

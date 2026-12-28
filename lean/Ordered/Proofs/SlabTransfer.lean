@@ -3,7 +3,6 @@ module
 public import Ordered.Proofs.SlabTransferRectangles
 public import Mathlib.Probability.Kernel.CompProdEqIff
 public import Mathlib.Probability.Kernel.Composition.Lemmas
-public import Ordered.Proofs.SlabTransferContinuity
 
 /-!
 # Section 24. Slab states and comparison edges

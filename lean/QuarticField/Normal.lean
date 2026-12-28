@@ -1,13 +1,13 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
+-- The original material retains its Apache-2.0 terms. Imports adapted for this library.
+-- Copyright (C) Dave Goel 2026--now. Apache-2.0.
 public import QuarticField.Continuation
 public import Mathlib.Analysis.Complex.LocallyUniformLimit
 public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
 public import Mathlib.Topology.Metrizable.ContinuousMap
 public import Mathlib.Topology.UniformSpace.Ascoli
 public import Mathlib.Topology.UniformSpace.Uniformizable
--- The original material retains its Apache-2.0 terms. Imports adapted for this library.
--- Copyright (C) Dave Goel 2026--now. Apache-2.0.
 
 @[expose] public section
 noncomputable section

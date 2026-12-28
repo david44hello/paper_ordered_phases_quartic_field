@@ -1,8 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.CylinderHarmonics
-public import Ordered.Proofs.CylinderFlux
-public import Ordered.Proofs.Singular.FourthRowContinuum
 
 /-! Time and spherical parts of a resolvent row in the Fourier
 decomposition with real orthonormal spherical harmonics. -/

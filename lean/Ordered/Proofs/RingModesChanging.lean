@@ -1,8 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.RingModesProfiles
-public import Ordered.Proofs.LongitudeChangeLoop
-public import Ordered.Proofs.ThermalCanonical
 
 /-! At fixed rings the same line and circle field, with the actual
 label distribution, yield convergence at both mass prescriptions. -/

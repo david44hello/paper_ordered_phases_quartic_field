@@ -1,6 +1,8 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.SkeletonMoments
+public import Mathlib.MeasureTheory.Measure.RegularityCompacts
+public import Mathlib.Topology.UniformSpace.Uniformizable
 
 /-!
 # Uniform moment bounds as the counting masses increase

@@ -3,7 +3,6 @@ module
 public import Ordered.Proofs.PhysicalSpinMaximum
 public import Ordered.Proofs.PhysicalSpinMonotone
 public import Ordered.Proofs.TruePairMotion
-public import Ordered.Proofs.TruePairTilt
 
 /-! Mass derivatives and finite-dimensional integration by parts.
 For an insertion P the vector ⟨XᵢP⟩ satisfies a first-order equation

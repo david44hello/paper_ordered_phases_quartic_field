@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.BulkProjective
 public import Ordered.Proofs.BulkAction
-public import Ordered.Proofs.TransportSobolev
 
 /-! Section 17, Lemma match:bulk.
 

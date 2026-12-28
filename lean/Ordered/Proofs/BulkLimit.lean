@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.BulkGraph
-public import Ordered.Proofs.Surface
 
 /-! Section 17. Cut costs for the actual finite laws, and passage to the
 limits of finite lists of physical smears. -/

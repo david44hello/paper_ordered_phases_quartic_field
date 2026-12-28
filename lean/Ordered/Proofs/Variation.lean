@@ -53,8 +53,8 @@ public import Mathlib.Tactic.TypeStar
 public import Mathlib.Topology.Sheaves.Init
 public import Std.Internal.Order.Automation
 
--- version 0.10 - Section 25, from continuous cylinder tests to measurable events.
--- The generating ring argument adapts QuarticField/DensityPass.lean (287).
+-- Section 25, from continuous cylinder tests to measurable events.
+-- The generating ring argument adapts QuarticField/DensityPass.lean of the author's earlier library.
 -- Copyright (C) Dave Goel 2026--now. Apache-2.0.
 
 @[expose] public section

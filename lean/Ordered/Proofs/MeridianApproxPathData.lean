@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.MeridianApproxPath
-public import Ordered.Proofs.MeridianApproxOrdinary
 
 /-! Section 22. Using just the upper three entries of the ordinary path expectation. -/
 @[expose] public section

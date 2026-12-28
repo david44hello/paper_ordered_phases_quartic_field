@@ -1,8 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.ThermalTrace
-public import Ordered.Proofs.Thermal.ReplicaTrace
-public import Ordered.Proofs.ThermalTraceAction
 
 /-! Section 8. Integrate the pointwise two-copy inequality using
 the actual coordinate permutations of the Lebesgue variables. -/

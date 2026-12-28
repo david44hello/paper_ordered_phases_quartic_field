@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.RingModesBridge
 public import Mathlib.Probability.Independence.CharacteristicFunction
-public import Ordered.Proofs.RingModesData
 
 /-!
 # Continuous angle and the real oscillator coordinates

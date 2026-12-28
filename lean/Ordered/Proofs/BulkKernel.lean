@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.BulkGeometry
-public import Ordered.Proofs.SurfaceFixed
 
 /-! Annular version of the resampling argument of SurfaceFixed. Upon
 resampling all observed sites, the conditional test is independent of

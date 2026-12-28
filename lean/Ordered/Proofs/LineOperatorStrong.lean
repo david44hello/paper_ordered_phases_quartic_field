@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.LineOperatorConvergence
-public import Ordered.Proofs.LineOperatorDensity
 
 /-! Section 22. Strong continuity at the origin for the constant
 profile. A uniform norm bound away from zero suffices for the extension

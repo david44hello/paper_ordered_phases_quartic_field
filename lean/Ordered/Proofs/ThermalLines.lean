@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.ThermalSite
 public import Ordered.Proofs.ThermalInfo
-public import Ordered.Proofs.ThermalInfoConventions
 
 /-! Combine the finite Gibbs pair estimates and the actual antipodal
 information. The normalizations are those in the trace identity. -/

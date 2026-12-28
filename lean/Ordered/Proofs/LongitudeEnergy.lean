@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.LongitudeModes
 public import Mathlib.MeasureTheory.Order.Group.Lattice
-public import Ordered.Proofs.LongitudeCutoff
 
 @[expose] public section
 noncomputable section

@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.MeridianApproxRegression
 public import Mathlib.Probability.Moments.MGFAnalytic
-public import Ordered.Proofs.MeridianDensityHolomorphic
 
 /-! Section 22. Mixed moments of two real centered Gaussian coordinates. -/
 @[expose] public section

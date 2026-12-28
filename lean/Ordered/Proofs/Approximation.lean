@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.Chain
 public import Ordered.Proofs.Quantitative
-public import Ordered.Proofs.Slabs
 
 /-! The normalization is charged once per chain. The approximation is
 pointwise in the number of gaps and in the phase parameter. -/

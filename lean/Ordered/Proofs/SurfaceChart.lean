@@ -5,7 +5,7 @@ public import Ordered.Proofs.SurfaceKernel
 public import Ordered.Proofs.SurfaceGeometry
 
 /-! Conditional distributions of a finite block with its nearest exterior layer.
-Uses the reindexing argument from 287, QuarticField.BlockChart
+Uses the reindexing argument from the author's earlier library, QuarticField.BlockChart
 (Copyright (C) Dave Goel 2026--now. Apache-2.0). -/
 
 @[expose] public section
@@ -129,7 +129,7 @@ theorem extend {η : Pins B} (ha : admissible n η) :
 end Chart
 
 
--- Shifted box identities adapted from QuarticField.Shifted in 287
+-- Shifted box identities adapted from QuarticField.Shifted in the author's earlier library
 -- (Copyright (C) Dave Goel 2026--now. Apache-2.0).
 namespace Box
 

@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
-public import Mathlib.MeasureTheory.Constructions.HaarToSphere
 public import Ordered.Proofs.ProfileCharts
+public import Mathlib.MeasureTheory.Constructions.HaarToSphere
 
 /-!
 # The two reflected cubic annuli and their exact Jacobian

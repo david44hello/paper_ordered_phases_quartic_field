@@ -2,8 +2,6 @@
 module
 public import Ordered.Proofs.TruePairODE
 public import Ordered.Proofs.TruePairInput
-public import Ordered.Proofs.BulkIBP
-public import Ordered.Proofs.TruePairConcavity
 
 /-! Single-site equation of motion in a nonzero field. This supplies
 the maximum argument at the high-mass starting point. -/

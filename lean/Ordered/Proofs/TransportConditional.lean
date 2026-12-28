@@ -1,8 +1,8 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
+public import Ordered.Proofs.TransportGeometry
 public import Mathlib.MeasureTheory.Function.FactorsThrough
 public import Std.Tactic.BVDecide.Normalize.BitVec
-public import Ordered.Proofs.TransportGeometry
 
 /-! Conditional laws on the raw smear product. Neither a regular conditional
 probability on that product nor a common null set over its events is needed. -/

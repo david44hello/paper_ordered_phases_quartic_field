@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.ProfileRingGraph
 public import Ordered.Proofs.ProfileVacuumMesh
-public import Ordered.Proofs.ProfileDiagonal
 
 /-! At a fixed latitude grid the physical action with the local
 prescription gives exactly the varying Wick integral. The scalar

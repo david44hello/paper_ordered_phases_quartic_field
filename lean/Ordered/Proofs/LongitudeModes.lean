@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.LongitudeFourier
 public import Ordered.Proofs.LongitudeCutoff
-public import Ordered.Proofs.LongitudeCube
 
 @[expose] public section
 noncomputable section

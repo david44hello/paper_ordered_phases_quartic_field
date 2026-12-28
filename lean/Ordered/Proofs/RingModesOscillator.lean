@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.RingModesContinuous
 public import Mathlib.Probability.Distributions.Gaussian.Real
-public import Ordered.Proofs.LongitudeCovariance
 
 /-!
 # Scalar loop covariance from the Brownian covariance min(s,t)

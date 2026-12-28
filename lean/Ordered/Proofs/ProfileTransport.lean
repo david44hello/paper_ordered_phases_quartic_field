@@ -1,8 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.ProfileCharts
-public import Ordered.Proofs.ProfileCurvature
-public import Ordered.Proofs.ProfileLaw
 
 /-!
 # Transport with the same limiting rows in both charts

@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.LongitudeWeightedLimit
 public import Ordered.Proofs.ThermalRing
-public import Ordered.Proofs.ThermalPrescription
 
 /-! The varying time-weighted angular integral is the cubic row
 of the same mass-one line walk as in the finite pressure proof. -/

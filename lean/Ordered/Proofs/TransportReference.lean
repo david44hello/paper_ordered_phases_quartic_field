@@ -3,7 +3,6 @@ module
 public import Ordered.Proofs.TransportSobolev
 public import Ordered.Proofs.TransportConditional
 public import Ordered.Proofs.Interior
-public import QuarticField.Transfer
 
 /-! Buffered chart comparison and one-sided readings. A transported
 reference need not itself be a reference on the whole space. -/

@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.MeridianApproxMarkov
-public import Ordered.Proofs.MeridianApproxContinuation
 
 /-! Section 22. Sewing the forward and reversed lists with the untwisted collars. -/
 @[expose] public section

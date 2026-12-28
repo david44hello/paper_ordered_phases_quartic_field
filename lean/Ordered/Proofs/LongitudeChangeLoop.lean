@@ -1,8 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.LongitudeChangeBounds
-public import Ordered.Proofs.Longitude
-public import Ordered.Proofs.LongitudeChaosLimit
 
 /-! Section 11. The full varying exponential expectations and their
 logarithms converge. Hypercontractivity is invoked on the same Gaussian

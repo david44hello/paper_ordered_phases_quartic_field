@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.MeridianApproxContinuation
-public import Ordered.Proofs.MeridianApproxSmears
 
 /-! Section 22. Holomorphic continuation of smoothed longitude covariances. -/
 @[expose] public section

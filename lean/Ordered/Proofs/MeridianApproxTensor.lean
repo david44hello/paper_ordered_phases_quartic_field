@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.MeridianApproxMesh
-public import Ordered.Proofs.PressureReflection
 
 /-! Section 22. Linear quadrature inside the symmetric Wick pairing formula. -/
 @[expose] public section

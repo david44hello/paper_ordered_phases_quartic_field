@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.CylinderRow
-public import Ordered.Proofs.FinitePartsCylinder
 
 /-! Sections 10 and 19. The angular contribution to the row difference.
 Apply the three-term recurrence of the spherical addition formula

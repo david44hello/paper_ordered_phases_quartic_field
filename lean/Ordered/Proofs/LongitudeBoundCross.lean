@@ -3,7 +3,6 @@ module
 public import Ordered.Proofs.LongitudeBoundRows
 public import Mathlib.Probability.Independence.CharacteristicFunction
 public import Mathlib.RingTheory.SimpleRing.Principal
-public import Ordered.Proofs.LongitudeEnergy
 
 @[expose] public section
 noncomputable section

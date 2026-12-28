@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.Profile
 public import Ordered.Proofs.ThermalAll
-public import Ordered.Proofs.ProfileAssembly
 
 /-! Sections 9 and 23. The constant traces use the same physical
 finite parts as the varying profiles. A single mass budget applies

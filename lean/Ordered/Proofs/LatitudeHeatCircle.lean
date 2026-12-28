@@ -1,9 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.LatitudeHeatSpatial
-public import Ordered.Proofs.LatitudeHeatEdges
-public import Ordered.Proofs.LatitudeHeatMatrix
-public import Ordered.Proofs.Thermal.ProductGraph
 
 /-!
 # The time circle paired with the spherical graph

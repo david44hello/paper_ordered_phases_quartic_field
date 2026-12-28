@@ -4,7 +4,7 @@ public import QuarticField.Statements
 public import Ordered.Proofs.SurfaceCost
 
 /-! Actual lattice fields on exhausting boxes and periodic tori.
-The observation and mixing arguments are adapted from 287,
+The observation and mixing arguments are adapted from the author's earlier library,
 QuarticField.ChartObservation and CompareLaws (Dave Goel, Apache-2.0). -/
 
 @[expose] public section

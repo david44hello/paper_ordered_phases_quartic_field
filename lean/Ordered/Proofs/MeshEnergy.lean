@@ -3,7 +3,6 @@ module
 public import QuarticField.PeriodicMass
 public import QuarticField.EntireTilt
 public import Ordered.Proofs.ReferenceTilt
-public import Ordered.Proofs.Tilt
 
 /-! Section 2, uniform exponential moments in a fixed volume. Center at zero
 mass and use convexity of log Z between the two endpoint masses. This

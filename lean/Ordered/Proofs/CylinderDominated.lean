@@ -32,7 +32,7 @@ theorem major_nonneg {r : ℝ} (hr : 0 ≤ r) : 0 ≤ major r := by
     positivity
   simp [major,h]
 
-theorem annulus_bound (hR : 0 < R) (x : Cyl R) (hη : 0 < η) :
+theorem annulus_bound (hR : 0 < R) (x : Cyl R) (hη : 0 ≤ η) :
     IntegrableOn (fun y => √(chord x y) * (yukawaG (chord x y))^3)
       {y | η < chord x y ∧ chord x y ≤ 1} (cylMeasure R) ∧
     (∫ y in {y | η < chord x y ∧ chord x y ≤ 1},
@@ -50,7 +50,7 @@ theorem annulus_bound (hR : 0 < R) (x : Cyl R) (hη : 0 < η) :
   have hf : Measurable f := by unfold f yukawaG; fun_prop
   have he (y) (hy : y ∈ A) : ‖f y‖ ≤ g y := by
     let r := chord x y
-    have hr : 0 < r := hη.trans hy.1
+    have hr : 0 < r := hη.trans_lt hy.1
     have hG : 0 ≤ yukawaG r := by unfold yukawaG; positivity
     have ht : yukawaG r ≤ 1/(4*π*r) := div_le_div_of_nonneg_right
       (exp_le_one_iff.mpr (neg_nonpos.mpr hr.le)) (by positivity)

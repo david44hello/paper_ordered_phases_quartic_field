@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.SlabTransferBase
-public import Ordered.Proofs.Pressure
 
 /-! Section 24. Contractions and rotation equivariance on path space. -/
 @[expose] public section

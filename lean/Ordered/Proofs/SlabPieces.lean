@@ -3,7 +3,6 @@ module
 public import Ordered.Proofs.SlabTimes
 public import Ordered.Proofs.SlabJoint
 public import Ordered.Proofs.SlabTransfer
-public import Ordered.Proofs.SlabTransferContinuity
 
 /-! The positive path representation of Section 23 on a fixed collection
 of disjoint intervals. Only the endpoint law and path symmetries enter

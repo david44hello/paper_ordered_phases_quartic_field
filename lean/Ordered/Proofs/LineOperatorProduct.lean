@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.LineOperatorGaussian
 public import Ordered.Proofs.LineOperatorMoment
-public import Ordered.Proofs.LineOperatorMartingale
 
 /-! Section 22. A full endpoint density from the independent
 Gaussian modes in the orthogonal sum and difference basis. -/

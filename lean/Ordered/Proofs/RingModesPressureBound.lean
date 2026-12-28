@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.RingModesVaryingPressure
-public import Ordered.Proofs.ThermalVariableGas
 
 /-! Section 11. The coefficient of area times total variation is
 independent of all mesh counts, the period and the radius. -/

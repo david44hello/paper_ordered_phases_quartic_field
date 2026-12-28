@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.TruePairConcavity
-public import Ordered.Proofs.TruePairModel
 
 /-! The field derivative, and the row estimate for connected correlations.
 Differentiate the finite Gibbs integrals between two fixed tilts. -/

@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.MeridianApproxOrdinary
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
-public import Ordered.Proofs.MeridianApproxMultiplier
 
 /-! Section 22. One-step Markov regression and unbounded polynomial observations. -/
 @[expose] public section

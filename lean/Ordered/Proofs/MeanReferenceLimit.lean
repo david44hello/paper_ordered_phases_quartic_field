@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.Mean
-public import QuarticField.Fields
 
 @[expose] public section
 noncomputable section

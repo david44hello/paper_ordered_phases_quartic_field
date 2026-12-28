@@ -2,8 +2,6 @@
 module
 public import Ordered.Proofs.LongitudeChaosLimit
 public import Ordered.Proofs.RingModesBrownian
-public import Ordered.Proofs.LongitudeChaos
-public import Ordered.Proofs.RingModesAssembly
 
 /-! Joint normality across all longitude cutoffs. It does not follow
 from the individual covariance matrices. On the circle a finite list of

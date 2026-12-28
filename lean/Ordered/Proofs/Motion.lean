@@ -1,9 +1,9 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
+public import Ordered.Model
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import Mathlib.Tactic.Linter.HaveILetI
-public import Ordered.Model
 
 /-! Section 25. Rotations about parallel axes and uniform Taylor estimates.
 Use a realization for smoothness

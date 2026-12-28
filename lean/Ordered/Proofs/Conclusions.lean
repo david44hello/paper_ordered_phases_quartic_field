@@ -3,10 +3,8 @@ module
 public import Ordered.Inputs.Periodic
 public import Ordered.Proofs.Surface
 public import Ordered.Proofs.Invariant
-public import Ordered.Proofs.Results
-public import Ordered.Proofs.TwoCopy
 
-/-! The two results share the same remaining annular construction. The
+/-! The two results share the same annular construction. The
 periodic and ergodic steps are applied to precisely the same smooth profile. -/
 @[expose] public section
 open QuarticField Filter Set

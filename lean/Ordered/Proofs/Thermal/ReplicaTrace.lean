@@ -6,6 +6,7 @@ public import Ordered.Proofs.Thermal.ProductGraph
 public import Ordered.Proofs.Thermal.StripFlux
 public import Mathlib.Tactic.Linter.HaveILetI
 public import Std.Tactic.BVDecide.Normalize.Bool
+
 @[expose] public section
 noncomputable section
 namespace Ordered.Thermal

@@ -1,8 +1,8 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
-public import Mathlib.Algebra.Order.Star.Int
 public import QuarticField.Model
 public import Ordered.Proofs.ComparisonCut
+public import Mathlib.Algebra.Order.Star.Int
 
 /-! The open intermediate cube, its nearest exterior neighbours, and
 a cover of the inner boundary layer by six grids on the faces.
@@ -55,7 +55,7 @@ theorem core_step (h : Core n s x) (he : adj x y) : point n y ∈ inner s :=
   mem_inner.mpr ((step_norm he n).trans_lt (lt_sub_iff_add_lt.mp h))
 
 -- Neighbour descriptions adapted from QuarticField.Shifted and
--- QuarticField.TorusChart (287, Dave Goel, Apache-2.0).
+-- QuarticField.TorusChart (the author's earlier library, Dave Goel, Apache-2.0).
 theorem boundary (hx : x ∈ B) (hy : y ∉ B) (ha : adj x y) :
     y ∈ exteriorSites B := by
   refine Finset.mem_sdiff.mpr ⟨Finset.mem_biUnion.mpr ⟨x,hx,?_⟩,hy⟩

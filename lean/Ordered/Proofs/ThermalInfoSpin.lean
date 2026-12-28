@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.ThermalInfoOrbit
-public import Ordered.Proofs.ThermalTrace
 
 /-! The interacting spin law is the actual product-graph Gibbs
 law. Its pair interactions are ferromagnetic and its first moments vanish. -/

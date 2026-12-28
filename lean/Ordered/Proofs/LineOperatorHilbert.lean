@@ -1,8 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.LineOperatorConvergence
-public import Ordered.Proofs.LineOperatorKernel
-public import Ordered.Proofs.SlabTransferBlocks
 
 /-! Section 22. Bessel's inequality on almost every row identifies
 a Hilbert–Schmidt bound on the actual slice operator. Signed differences

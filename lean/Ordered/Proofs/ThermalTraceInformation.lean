@@ -3,7 +3,6 @@ module
 public import Ordered.Proofs.ThermalTraceBounds
 public import Mathlib.InformationTheory.KullbackLeibler.Basic
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
-public import Ordered.Proofs.ThermalTraceEntropy
 
 /-! The finite mutual information is the KL divergence of the
 actual antipodal law relative to the product of its marginals. -/

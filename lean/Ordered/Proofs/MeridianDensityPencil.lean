@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.MeridianDensityTime
 public import Mathlib.Analysis.Real.Pi.Bounds
-public import Ordered.Proofs.MeridianDensityRings
 
 /-! Section 22. Changing between the angular and time-frequency ring pencils. -/
 @[expose] public section

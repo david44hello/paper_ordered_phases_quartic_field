@@ -1,8 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
-public import QuarticField.Consistency
 public import Ordered.Model
-public import Ordered.Inputs.Published
 
 /-! Restricting a whole-space state to an open ball does not require any
 conditional equation at the outer boundary. -/

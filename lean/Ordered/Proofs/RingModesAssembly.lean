@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.RingModesContinuous
-public import Ordered.Proofs.RingModesBridge
 
 /-!
 # Assembly of the continuum site fields

@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.TwoCopy
 public import Ordered.Proofs.MeanReference
-public import Ordered.Proofs.TwoCopyZhao
 
 /-! The critical bare mass uses the infinite free susceptibility, and
 the periodic counterterm in [Z] is evaluated at reference mass one. -/

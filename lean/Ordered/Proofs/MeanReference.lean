@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.MeanReferenceLattice
 public import Ordered.Proofs.MeanReferenceLimit
-public import Ordered.Proofs.Mean
 
 @[expose] public section
 noncomputable section

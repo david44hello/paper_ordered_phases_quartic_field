@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.CylinderEdges
-public import Ordered.Proofs.Singular.MismatchedCutoffs
 
 /-! Section 19. In the normal chart the three chord cutoffs are
 literal pullbacks. The part outside the chart is an integral on

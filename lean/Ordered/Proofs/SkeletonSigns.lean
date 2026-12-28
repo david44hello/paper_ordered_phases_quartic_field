@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.SkeletonIBP
-public import Ordered.Proofs.Parity
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 
 /-!
 # First Griffiths inequality for the zero-field integrals

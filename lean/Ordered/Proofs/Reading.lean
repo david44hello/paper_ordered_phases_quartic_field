@@ -2,9 +2,6 @@
 module
 public import Ordered.Proofs.SlabGeometry
 public import Ordered.Proofs.Classification
-public import Ordered.Inputs.Published
-public import Ordered.Proofs.Slabs
-public import Ordered.Proofs.TransportGeometry
 
 /-! A single readable trace for the finite law and a whole-space comparison
 state. For a fixed interior rotation, compare the two predictions under the

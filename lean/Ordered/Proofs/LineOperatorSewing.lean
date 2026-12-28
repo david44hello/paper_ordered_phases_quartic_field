@@ -4,7 +4,6 @@ public import Ordered.Proofs.LineOperatorDiagonal
 public import Mathlib.Algebra.Ring.Semireal.Basic
 public import Mathlib.FieldTheory.IsRealClosed.Real
 public import Mathlib.Probability.Kernel.CondDistrib
-public import Ordered.Proofs.LineOperatorDensity
 
 /-! Section 22. Sew two conditionally independent line bridges
 over a reversed endpoint pair. Their weighted loop mass is the trace

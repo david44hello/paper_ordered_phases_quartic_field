@@ -2,7 +2,6 @@
 module
 public import Ordered.Proofs.LatitudeHeatNash
 public import Ordered.Proofs.Thermal.Foundations
-public import Ordered.Proofs.ChartsFlow
 
 /-!
 # Translating finite meshes into the matrix and kernel conventions of Thermal

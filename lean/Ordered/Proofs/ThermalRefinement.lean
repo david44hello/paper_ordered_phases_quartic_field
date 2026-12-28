@@ -3,8 +3,6 @@ module
 public import Ordered.Proofs.ThermalPhysical
 public import Ordered.Proofs.ThermalPublished
 public import Ordered.Proofs.RingModesBrownian
-public import Ordered.Proofs.RingModesIndependence
-public import Ordered.Proofs.RingModesNoise
 
 /-! At fixed rings use the explicit grid with m = i+2 longitudes and
 2m time steps per basic period. The second period has 4m steps and

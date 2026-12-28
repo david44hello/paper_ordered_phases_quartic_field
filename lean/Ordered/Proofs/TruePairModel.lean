@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.TruePairComparison
-public import Ordered.Proofs.BulkMaximum
 
 /-! Kernel comparison in graph volume. The comparison laws are genuine
 Gibbs measures for the same bonds and onsite quartic coefficients.

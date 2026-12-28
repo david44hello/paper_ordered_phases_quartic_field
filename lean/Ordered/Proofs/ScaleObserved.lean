@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.ScaleRegression
-public import Ordered.Proofs.ScaleGrid
 
 /-! From individual smears, the true pair estimate and positive-time
 heat convergence to the common law for two approximation families. -/

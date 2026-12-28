@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.ThermalRing
-public import Ordered.Proofs.ThermalLong
 
 /-! The fixed bare masses for the continuous ring limit are centered
 against the line covariance. Their distance from the unit periodic

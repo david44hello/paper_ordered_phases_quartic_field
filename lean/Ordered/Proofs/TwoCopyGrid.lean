@@ -1,8 +1,8 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
-public import Mathlib.Order.Interval.Finset.Box
 public import QuarticField.Model
 public import Ordered.Proofs.TwoCopyLattice
+public import Mathlib.Order.Interval.Finset.Box
 
 /-! The finite-grid geometry behind the projection and shift in (T1).
 We use half-open lifts and check the permutation of sites at the seam. -/

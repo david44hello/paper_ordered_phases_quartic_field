@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 public import Ordered.Proofs.TruePairLebowitz
-public import Ordered.Proofs.BulkIBP
 
 /-! Uniform mass interpolation. The Lebowitz bound controls the derivative
 of the *uncentered* pair along the zero-field family. -/

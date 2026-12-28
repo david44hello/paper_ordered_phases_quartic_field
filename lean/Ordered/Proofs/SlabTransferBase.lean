@@ -4,7 +4,6 @@ public import Ordered.Proofs.Chain
 public import Ordered.Proofs.Pressure
 public import Mathlib.Algebra.Order.Monoid.Prod
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
-public import Ordered.Proofs.Angular
 
 /-! Section 24. From positive interval kernels to slab states. -/
 @[expose] public section
