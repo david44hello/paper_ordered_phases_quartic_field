@@ -1,0 +1,17 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "enable_nanoda": true,
+  "theorem_names": [
+    "LatticeGibbs.Quartic.isProbabilityMeasure_gibbsMeasure",
+    "Ordered.classification_of_inputs",
+    "Ordered.invariant_states",
+    "Ordered.finite_ball_of_inputs"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
